@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Push Origin Runloom to the private GitHub mirror.
+# Push Origin Runloom to the public GitHub mirror.
 # Origin is the source of truth. Do not commit on the mirror.
 set -euo pipefail
+export GIT_TERMINAL_PROMPT=0
 
 origin_remote="${RUNLOOM_ORIGIN_REMOTE:-origin}"
 mirror_url="${RUNLOOM_GITHUB_MIRROR:-https://github.com/useverdikt/Runloom.git}"

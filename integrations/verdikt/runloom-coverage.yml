@@ -41,21 +41,12 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: backend/package-lock.json
-      - name: Create read-only Runloom mirror token
-        id: runloom-token
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ secrets.RUNLOOM_MIRROR_APP_ID }}
-          private-key: ${{ secrets.RUNLOOM_MIRROR_APP_PRIVATE_KEY }}
-          owner: useverdikt
-          repositories: Runloom
       - name: Check out pinned Runloom mirror
         uses: actions/checkout@v7
         with:
           repository: useverdikt/Runloom
           ref: ${{ env.RUNLOOM_SHA }}
           path: .runloom
-          token: ${{ steps.runloom-token.outputs.token }}
       - run: npm ci --ignore-workspaces
         working-directory: backend
       - name: Collect backend coverage
