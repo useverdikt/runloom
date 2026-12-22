@@ -53,5 +53,5 @@ node src/cli.js select --repo /path/to/Verdikt --base BASE --head HEAD --coverag
 node src/cli.js run-selected --repo /path/to/Verdikt --selection selection/report.json --out selected-result.json
 ```
 
-The Verdikt workflow files are in `integrations/verdikt/`. They check out a private GitHub mirror of this repository at a pinned commit. Origin remains the source of truth.
+The Verdikt workflow files are in `integrations/verdikt/`. They check out private `useverdikt/Runloom` at a pinned commit. Origin `josephajilore/Runloom` remains the source of truth. `scripts/sync-github-mirror.sh` copies Origin to that mirror.
 

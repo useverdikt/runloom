@@ -12,6 +12,7 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "observe": "node src/cli.js observe"
+    "observe": "node src/cli.js observe",
+    "sync-mirror": "bash scripts/sync-github-mirror.sh"
   }
 }
