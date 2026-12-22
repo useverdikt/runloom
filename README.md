@@ -45,7 +45,7 @@ Recorded harness results are in `reports/RESULTS.md`.
 
 `run-selected` executes the selected files. Backend files run with `node --test`. Playwright specs run with Playwright.
 
-`compare-ci` finds the matching Verdikt CI run by pull-request head SHA and records missed failures and timings. Backend comparison reads the backend shards. Playwright comparison reads `Frontend (Playwright)`.
+`compare-ci` finds the matching Verdikt CI run by pull-request head SHA and records missed failures and timings. Backend comparison reads the backend shards. Playwright comparison reads `Frontend (Playwright)`. The pull request comment states what ran, how long it took, how that compared with full CI, and whether anything was missed or the selection fell back. Test lists stay in the technical details.
 
 ```bash
 node src/cli.js collect --repo /path/to/Verdikt --suite backend --out coverage.json

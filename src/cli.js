@@ -8,7 +8,7 @@ import { dependentsOf, buildDependencyGraph } from "./dependencies.js";
 import { discover } from "./discover.js";
 import { changedFiles, resolveRef } from "./git.js";
 import { backendCiResult, playwrightCiResult, waitForCiRun } from "./github-ci.js";
-import { renderReport } from "./report.js";
+import { renderCiComment, renderReport } from "./report.js";
 import { runBackendSelected, runFullMapped, runPlaywrightSelected, runSelected } from "./run.js";
 import { selectTests } from "./select.js";
 
@@ -168,6 +168,7 @@ async function compareCi() {
   report.fullCi = fullCi;
   report.ciComparison = compareResults({ selection: report.selection, selectedRun, fullCi, suite });
   writeReport(outDir, report);
+  fs.writeFileSync(path.join(outDir, "report.md"), renderCiComment(report));
   if (report.ciComparison.missed.length) process.exitCode = 0;
 }
 

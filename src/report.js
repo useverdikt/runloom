@@ -90,3 +90,143 @@ function formatMs(value) {
   if (value == null) return "unknown";
   return `${value} ms`;
 }
+
+export function renderCiComment(report) {
+  const suite = report.suite === "playwright" ? "playwright" : "backend";
+  const copy = suiteCopy(suite);
+  const comparison = report.ciComparison || {};
+  const selection = report.selection || {};
+  const selectedCount = report.selectedRun?.files?.length ?? selection.selected?.length ?? 0;
+  const fullCount = report.discovery?.tests?.length ?? selectedCount;
+  const fallback = Boolean(comparison.fallback ?? selection.fallback);
+  const missed = comparison.missed || [];
+  const lines = [];
+
+  lines.push(`## Runloom · ${copy.title} comparison`);
+  lines.push("");
+  lines.push(`**${commentStatus(comparison, missed)}**`);
+  lines.push("");
+  lines.push("| | Runloom | Full CI |");
+  lines.push("| --- | --- | --- |");
+  lines.push(`| Tests executed | ${countLabel(selectedCount, copy.unit)} | ${countLabel(fullCount, copy.unit)} |`);
+  lines.push(`| Execution time | ${formatDuration(comparison.selectedDurationMs)} | ${formatDuration(comparison.fullDurationMs)} |`);
+  lines.push(`| Result | ${statusLabel(comparison.selectedStatus)} | ${statusLabel(comparison.fullStatus)} |`);
+  lines.push("");
+
+  if (fallback) {
+    lines.push("**Selection:** Full-suite fallback");
+    for (const reason of selection.fallbackReasons || []) lines.push(`**Reason:** ${reason}`);
+    if (!(selection.fallbackReasons || []).length) {
+      lines.push("**Reason:** Selection fell back to the full suite.");
+    }
+  } else {
+    lines.push(`**Selection:** ${selectedCount} of ${fullCount} ${copy.unit}`);
+  }
+  lines.push("");
+  lines.push(`**Missed failures:** ${missed.length}`);
+  for (const miss of missed) lines.push(`- ${miss}`);
+  lines.push("");
+  lines.push("The existing full suite remains mandatory. No required checks or merge rules were changed.");
+  lines.push("");
+  lines.push("### What this tells us");
+  lines.push("");
+  for (const paragraph of interpretation({ suite, copy, fallback, selectedCount, fullCount, missed, comparison })) {
+    lines.push(paragraph);
+    lines.push("");
+  }
+
+  lines.push("<details>");
+  lines.push("<summary>Technical details</summary>");
+  lines.push("");
+  lines.push(`- Base: ${shortSha(report.base)}`);
+  lines.push(`- Head: ${shortSha(report.head)}`);
+  lines.push(`- Selected: ${selection.selected?.length ?? selectedCount}`);
+  lines.push(`- Excluded: ${selection.excluded?.length ?? 0}`);
+  lines.push(`- Fallback: ${fallback ? "Yes" : "No"}`);
+  lines.push(`- Discovered: ${fullCount} ${copy.discovered}`);
+  lines.push("");
+  lines.push("Selected tests:");
+  lines.push("");
+  for (const test of selection.selected || []) lines.push(`- ${test.id}: ${test.reason}`);
+  if (!(selection.selected || []).length) lines.push("- None.");
+  lines.push("");
+  lines.push("Excluded tests:");
+  lines.push("");
+  for (const test of selection.excluded || []) lines.push(`- ${test.id}: ${test.reason}`);
+  if (!(selection.excluded || []).length) lines.push("- None.");
+  lines.push("");
+  lines.push("</details>");
+  lines.push("");
+  return lines.join("\n");
+}
+
+function suiteCopy(suite) {
+  if (suite === "playwright") {
+    return { title: "Playwright", unit: "specs", discovered: "Playwright spec files" };
+  }
+  return { title: "Backend", unit: "test files", discovered: "backend test files" };
+}
+
+function commentStatus(comparison, missed) {
+  if (missed.length) return "Missed failures";
+  if (comparison.fullStatus === "unknown" || comparison.selectedStatus === "unknown") return "Comparison incomplete";
+  return "Observation complete";
+}
+
+function interpretation({ copy, fallback, selectedCount, fullCount, missed, comparison }) {
+  const paragraphs = [];
+  if (comparison.selectedStatus === "failed" || comparison.fullStatus === "failed") {
+    paragraphs.push(`Runloom executed the ${copy.title} selection and compared it with full CI. At least one of those runs failed.`);
+  } else if (comparison.fullStatus === "unknown") {
+    paragraphs.push(`Runloom executed the ${copy.title} selection. The matching full CI result was not available.`);
+  } else {
+    paragraphs.push(`Runloom executed the ${copy.title} selection and compared its result with full CI.`);
+  }
+
+  if (missed.length) {
+    paragraphs.push("Full CI recorded a failure that the selected run did not catch.");
+  } else if (fallback) {
+    paragraphs.push(
+      `This was a fallback run, not selective test reduction. A faster time does not yet prove that Runloom can safely select fewer ${copy.unit}.`,
+    );
+  } else if (selectedCount < fullCount) {
+    paragraphs.push(
+      `Runloom selected ${selectedCount} of ${fullCount} ${copy.unit}. The comparison found no missed failures.`,
+    );
+  } else if (selectedCount === 0) {
+    paragraphs.push(`No ${copy.unit} were selected for this change. Full CI still ran the complete suite.`);
+  } else {
+    paragraphs.push(`Runloom selected the full ${copy.title} suite for this change. The comparison found no missed failures.`);
+  }
+  return paragraphs;
+}
+
+function countLabel(count, unit) {
+  if (count === 1) return `1 ${unit.endsWith("s") ? unit.slice(0, -1) : unit}`;
+  return `${count} ${unit}`;
+}
+
+function statusLabel(status) {
+  if (status === "passed") return "Passed";
+  if (status === "failed") return "Failed";
+  return "Unknown";
+}
+
+function shortSha(value) {
+  const text = String(value || "");
+  return text.length > 7 ? text.slice(0, 7) : text || "unknown";
+}
+
+export function formatDuration(value) {
+  if (value == null || !Number.isFinite(value)) return "unknown";
+  if (value < 1000) return `${Math.round(value)}ms`;
+  const seconds = value / 1000;
+  if (seconds < 60) {
+    const rounded = Math.round(seconds * 10) / 10;
+    return `${rounded}s`;
+  }
+  const totalSeconds = Math.round(value / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const remainder = totalSeconds % 60;
+  return `${minutes}m ${remainder}s`;
+}
