@@ -1,0 +1,17 @@
+{
+  "name": "runloom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CI Intelligence milestone one: coverage-backed test selection in observation mode.",
+  "type": "module",
+  "bin": {
+    "runloom": "./src/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "observe": "node src/cli.js observe"
+  }
+}
