@@ -39,18 +39,20 @@ Coverage is written to `observation/coverage.json` and reused unless `--refresh-
 
 Recorded harness results are in `reports/RESULTS.md`.
 
-## Selective backend execution
+## Selective backend and Playwright execution
 
-`select` reads a coverage map and writes a backend selection. It does not collect coverage. If the map is missing, selection falls back to the full backend suite.
+`select` reads a coverage map and writes a selection. The default suite is backend. Pass `--suite playwright` to select Playwright specs. It does not collect coverage. If the map is missing, selection falls back to the full suite for that experiment.
 
-`run-selected` executes the selected backend files with `node --test`.
+`run-selected` executes the selected files. Backend files run with `node --test`. Playwright specs run with Playwright.
 
-`compare-ci` finds the matching Verdikt CI run by pull-request head SHA and records missed failures and timings.
+`compare-ci` finds the matching Verdikt CI run by pull-request head SHA and records missed failures and timings. Backend comparison reads the backend shards. Playwright comparison reads `Frontend (Playwright)`.
 
 ```bash
 node src/cli.js collect --repo /path/to/Verdikt --suite backend --out coverage.json
 node src/cli.js select --repo /path/to/Verdikt --base BASE --head HEAD --coverage coverage.json --out selection
 node src/cli.js run-selected --repo /path/to/Verdikt --selection selection/report.json --out selected-result.json
+node src/cli.js collect --repo /path/to/Verdikt --suite playwright --out playwright-coverage.json
+node src/cli.js select --repo /path/to/Verdikt --suite playwright --base BASE --head HEAD --coverage playwright-coverage.json --out playwright-selection
 ```
 
 The Verdikt workflow files are in `integrations/verdikt/`. They check out public `useverdikt/Runloom` at a pinned commit. Origin `josephajilore/Runloom` remains the source of truth. `scripts/sync-github-mirror.sh` copies Origin to that mirror.

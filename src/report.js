@@ -44,7 +44,8 @@ export function renderReport(report) {
   for (const file of report.changed || report.selection.changed) lines.push(`- ${file}`);
   lines.push("");
   if (report.ignoredChanged?.length) {
-    lines.push(`## Outside this backend experiment`);
+    const experiment = report.suite === "playwright" ? "Playwright" : "backend";
+    lines.push(`## Outside this ${experiment} experiment`);
     lines.push("");
     for (const file of report.ignoredChanged) lines.push(`- ${file}`);
     lines.push("");
@@ -65,8 +66,10 @@ export function renderReport(report) {
     const comparison = report.ciComparison;
     lines.push(`## CI comparison`);
     lines.push("");
-    lines.push(`Selected backend tests: ${comparison.selectedStatus} in ${formatMs(comparison.selectedDurationMs)}`);
-    lines.push(`Full backend CI: ${comparison.fullStatus} in ${formatMs(comparison.fullDurationMs)}`);
+    const selectedLabel = report.suite === "playwright" ? "Selected Playwright specs" : "Selected backend tests";
+    const fullLabel = report.suite === "playwright" ? "Full Playwright CI" : "Full backend CI";
+    lines.push(`${selectedLabel}: ${comparison.selectedStatus} in ${formatMs(comparison.selectedDurationMs)}`);
+    lines.push(`${fullLabel}: ${comparison.fullStatus} in ${formatMs(comparison.fullDurationMs)}`);
     lines.push(`Fallback: ${comparison.fallback ? "yes" : "no"}`);
     lines.push(`Missed failures: ${comparison.missed.length}`);
     for (const miss of comparison.missed) lines.push(`- ${miss}`);

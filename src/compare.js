@@ -1,4 +1,4 @@
-export function compareResults({ selection, selectedRun, fullCi }) {
+export function compareResults({ selection, selectedRun, fullCi, suite = "backend" }) {
   const selectedIds = new Set((selection.selected || []).map((test) => test.id));
   const selectedFailures = new Set(selectedRun.failures || []);
   const fullFailures = fullCi.failures || [];
@@ -9,7 +9,8 @@ export function compareResults({ selection, selectedRun, fullCi }) {
   }
 
   const suiteMiss = fullCi.status === "failed" && fullFailures.length === 0 && selectedRun.status !== "failed";
-  if (suiteMiss) missed.push("backend suite failed, and the failing files could not be identified");
+  const suiteLabel = suite === "playwright" ? "Playwright suite" : "backend suite";
+  if (suiteMiss) missed.push(`${suiteLabel} failed, and the failing files could not be identified`);
 
   return {
     missed,
@@ -32,6 +33,21 @@ export function failedBackendFiles(log) {
   for (const pattern of patterns) {
     for (const match of text.matchAll(pattern)) {
       files.add(`backend/test/${match[1]}`);
+    }
+  }
+  return [...files].sort();
+}
+
+export function failedPlaywrightFiles(log) {
+  const files = new Set();
+  const text = String(log || "");
+  const patterns = [
+    /(?:✘|×)\s+\d+\s+\[chromium\]\s+›\s+(e2e\/[A-Za-z0-9._/-]+\.spec\.js)/g,
+    /\d+\)\s+\[chromium\]\s+›\s+(e2e\/[A-Za-z0-9._/-]+\.spec\.js)/g,
+  ];
+  for (const pattern of patterns) {
+    for (const match of text.matchAll(pattern)) {
+      files.add(`frontend/${match[1]}`);
     }
   }
   return [...files].sort();
