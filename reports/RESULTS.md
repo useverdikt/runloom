@@ -80,7 +80,7 @@ This phase stayed in observation mode. It replayed more historical Verdikt failu
 | `498db48` vs `44fd0ba` | Backend | Yes. `certifiedGateSnapshot.test.js` failed to load because of merge conflict markers. The parent test passed | No fallback. Selected only the changed test file | Yes |
 | `ce916af` vs `349f4a0` | Backend | Recorded in milestone one | No fallback | Yes |
 
-`df52d06` changed the failing Playwright spec, so that spec was selected because the test file changed. Three other Playwright specs stayed selected because coverage collection failed on the parent revision, which itself failed Playwright in CI. `advanced-coverage.spec.js` also failed on the parent locally, so that second failure was not introduced by `df52d06`.
+`df52d06` changed `cert-gate-smoke.spec.js`, `app.spec.js`, and `regression.spec.js`. The recorded reason for `cert-gate-smoke.spec.js` is that parent coverage collection failed. The spec also changed, so it would still have been selected if that coverage had succeeded. `app.spec.js` and `advanced-coverage.spec.js` also stayed selected because parent coverage failed. `regression.spec.js` was selected because the spec changed. The parent itself failed Playwright in CI. `advanced-coverage.spec.js` also failed on the parent locally, so that second failure was not introduced by `df52d06`.
 
 Cases that did not become replay evidence:
 
