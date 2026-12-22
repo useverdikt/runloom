@@ -99,6 +99,10 @@ function formatMs(value) {
   return `${value} ms`;
 }
 
+export const COMMENT_MARKER = "<!-- runloom-ci-report -->";
+
+const CONSOLIDATED_SUITES = ["backend", "vitest", "playwright"];
+
 export function renderCiComment(report) {
   const suite = report.suite === "playwright" || report.suite === "vitest" ? report.suite : "backend";
   const copy = suiteCopy(suite);
@@ -166,6 +170,143 @@ export function renderCiComment(report) {
   lines.push("</details>");
   lines.push("");
   return lines.join("\n");
+}
+
+export function renderConsolidatedComment(suites) {
+  const lines = [COMMENT_MARKER, "", "## Runloom comparison", ""];
+  const sections = CONSOLIDATED_SUITES.map((suite) => suiteSection(suite, suites?.[suite]));
+  lines.push(`**${consolidatedStatus(sections)}**`);
+  lines.push("");
+  lines.push("The existing full suites remain mandatory. No required checks or merge rules were changed.");
+  lines.push("");
+
+  for (const section of sections) {
+    lines.push(`### ${section.title}`);
+    lines.push("");
+    lines.push(`**Result:** ${section.state}`);
+    if (section.reason) lines.push(`**Reason:** ${section.reason}`);
+    lines.push("");
+    if (!section.report) continue;
+
+    const report = section.report;
+    const copy = suiteCopy(section.suite);
+    const comparison = report.ciComparison || {};
+    const selection = report.selection || {};
+    const selectedCount = report.selectedRun?.files?.length ?? selection.selected?.length ?? 0;
+    const fullCount = report.discovery?.tests?.length ?? selectedCount;
+    const fallback = Boolean(comparison.fallback ?? selection.fallback);
+    const missed = comparison.missed || [];
+
+    lines.push("| | Runloom | Full CI |");
+    lines.push("| --- | --- | --- |");
+    lines.push(`| Tests executed | ${countLabel(selectedCount, copy.unit)} | ${countLabel(fullCount, copy.unit)} |`);
+    lines.push(`| Execution time | ${formatDuration(comparison.selectedDurationMs)} | ${formatDuration(comparison.fullDurationMs)} |`);
+    lines.push(`| Suite result | ${statusLabel(comparison.selectedStatus)} | ${statusLabel(comparison.fullStatus)} |`);
+    lines.push("");
+    if (fallback) {
+      lines.push("**Selection:** Full-suite fallback");
+      for (const reason of selection.fallbackReasons || []) lines.push(`**Reason:** ${reason}`);
+      if (!(selection.fallbackReasons || []).length) {
+        lines.push("**Reason:** Selection fell back to the full suite.");
+      }
+    } else {
+      lines.push(`**Selection:** ${selectedCount} of ${fullCount} ${copy.unit}`);
+    }
+    lines.push("");
+    lines.push(`**Missed failures:** ${missed.length}`);
+    for (const miss of missed) lines.push(`- ${miss}`);
+    lines.push("");
+    for (const paragraph of interpretation({ suite: section.suite, copy, fallback, selectedCount, fullCount, missed, comparison })) {
+      lines.push(paragraph);
+      lines.push("");
+    }
+    lines.push("<details>");
+    lines.push(`<summary>${copy.title} technical details</summary>`);
+    lines.push("");
+    lines.push(`- Base: ${shortSha(report.base)}`);
+    lines.push(`- Head: ${shortSha(report.head)}`);
+    lines.push(`- Selected: ${selection.selected?.length ?? selectedCount}`);
+    lines.push(`- Excluded: ${selection.excluded?.length ?? 0}`);
+    lines.push(`- Fallback: ${fallback ? "Yes" : "No"}`);
+    lines.push(`- Discovered: ${fullCount} ${copy.discovered}`);
+    lines.push("");
+    lines.push("Selected tests:");
+    lines.push("");
+    for (const test of selection.selected || []) lines.push(`- ${test.id}: ${test.reason}`);
+    if (!(selection.selected || []).length) lines.push("- None.");
+    lines.push("");
+    lines.push("Excluded tests:");
+    lines.push("");
+    for (const test of selection.excluded || []) lines.push(`- ${test.id}: ${test.reason}`);
+    if (!(selection.excluded || []).length) lines.push("- None.");
+    lines.push("");
+    lines.push("</details>");
+    lines.push("");
+  }
+
+  return lines.join("\n");
+}
+
+function suiteSection(suite, input = {}) {
+  const copy = suiteCopy(suite);
+  const selectResult = input.selectResult || "missing";
+  const compareResult = input.compareResult || "missing";
+  const report = input.report || null;
+
+  if (selectResult === "cancelled" || compareResult === "cancelled") {
+    return { suite, title: copy.title, state: "Unavailable", reason: `${copy.title} was cancelled.`, report: null };
+  }
+  if (!report?.ciComparison) {
+    if (selectResult === "failure" || compareResult === "failure") {
+      return {
+        suite,
+        title: copy.title,
+        state: "Failed",
+        reason: `${copy.title} failed before a comparison was available.`,
+        report: null,
+      };
+    }
+    return {
+      suite,
+      title: copy.title,
+      state: "Unavailable",
+      reason: `${copy.title} comparison was unavailable.`,
+      report: null,
+    };
+  }
+
+  const comparison = report.ciComparison;
+  const selection = report.selection || {};
+  const selectedCount = report.selectedRun?.files?.length ?? selection.selected?.length ?? 0;
+  const missed = comparison.missed || [];
+  const fallback = Boolean(comparison.fallback ?? selection.fallback);
+
+  if (missed.length) {
+    return { suite, title: copy.title, state: "Missed failures", reason: null, report };
+  }
+  if (comparison.selectedStatus === "failed" || comparison.fullStatus === "failed" || selectResult === "failure") {
+    return { suite, title: copy.title, state: "Failed", reason: null, report };
+  }
+  if (comparison.selectedStatus === "unknown" || comparison.fullStatus === "unknown" || compareResult !== "success") {
+    return {
+      suite,
+      title: copy.title,
+      state: "Unavailable",
+      reason: `${copy.title} comparison was incomplete.`,
+      report,
+    };
+  }
+  if (fallback) return { suite, title: copy.title, state: "Full-suite fallback", reason: null, report };
+  if (selectedCount === 0) return { suite, title: copy.title, state: "Zero selection", reason: null, report };
+  return { suite, title: copy.title, state: "Selective execution", reason: null, report };
+}
+
+function consolidatedStatus(sections) {
+  if (sections.some((section) => section.state === "Missed failures")) return "Missed failures";
+  if (sections.some((section) => section.state === "Failed")) return "Failed";
+  if (sections.some((section) => section.state === "Unavailable")) return "Unavailable results";
+  if (sections.some((section) => section.state === "Full-suite fallback")) return "Full-suite fallback";
+  return "Observation complete";
 }
 
 function suiteCopy(suite) {

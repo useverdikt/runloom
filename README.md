@@ -45,7 +45,9 @@ Recorded harness results are in `reports/RESULTS.md`.
 
 `run-selected` executes the selected files. Backend files run with `node --test`. Playwright specs run with Playwright. Vitest files run with Vitest.
 
-`compare-ci` finds the matching Verdikt CI run by pull-request head SHA and records missed failures and timings. Backend comparison reads the backend shards. Playwright comparison reads `Frontend (Playwright)`. Vitest comparison reads `Frontend (Vitest)`. The pull request comment states what ran, how long it took, how that compared with full CI, and whether anything was missed or the selection fell back. A fallback is labelled as a full-suite fallback. Zero selected tests are labelled separately. Test lists stay in the technical details.
+`compare-ci` finds the matching Verdikt CI run by pull-request head SHA and records missed failures and timings. Backend comparison reads the backend shards. Playwright comparison reads `Frontend (Playwright)`. Vitest comparison reads `Frontend (Vitest)`.
+
+`report-ci` writes one pull request comment covering Backend, Vitest, and Playwright. The comment states what ran, how long it took, how that compared with full CI, and whether anything was missed or the selection fell back. A fallback is labelled as a full-suite fallback. Zero selected tests are labelled separately. A missing, failed, or cancelled suite is labelled Failed or Unavailable. Test lists stay in the technical details. The comment includes a marker so a later run updates the same comment.
 
 ```bash
 node src/cli.js collect --repo /path/to/Verdikt --suite backend --out coverage.json

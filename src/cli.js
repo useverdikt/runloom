@@ -8,7 +8,7 @@ import { dependentsOf, buildDependencyGraph } from "./dependencies.js";
 import { discover } from "./discover.js";
 import { changedFiles, resolveRef } from "./git.js";
 import { backendCiResult, playwrightCiResult, vitestCiResult, waitForCiRun } from "./github-ci.js";
-import { renderCiComment, renderReport } from "./report.js";
+import { renderCiComment, renderConsolidatedComment, renderReport } from "./report.js";
 import { runBackendSelected, runFullMapped, runPlaywrightSelected, runSelected, runVitestSelected } from "./run.js";
 import { selectTests } from "./select.js";
 
@@ -29,8 +29,9 @@ else if (command === "collect") collect();
 else if (command === "select") select();
 else if (command === "run-selected") runSelectedCommand();
 else if (command === "compare-ci") await compareCi();
+else if (command === "report-ci") reportCi();
 else {
-  console.error("Usage: runloom observe|collect|select|run-selected|compare-ci");
+  console.error("Usage: runloom observe|collect|select|run-selected|compare-ci|report-ci");
   process.exit(1);
 }
 
@@ -182,6 +183,24 @@ async function compareCi() {
   writeReport(outDir, report);
   fs.writeFileSync(path.join(outDir, "report.md"), renderCiComment(report));
   if (report.ciComparison.missed.length) process.exitCode = 0;
+}
+
+function reportCi() {
+  const outFile = path.resolve(arg("--out", "report.md"));
+  const jobsPath = arg("--jobs", "");
+  const jobs = jobsPath && fs.existsSync(jobsPath) ? JSON.parse(fs.readFileSync(jobsPath, "utf8")) : {};
+  const suites = {};
+  for (const suite of ["backend", "vitest", "playwright"]) {
+    const reportPath = arg(`--${suite}`, "");
+    suites[suite] = {
+      selectResult: jobs[suite]?.select || "missing",
+      compareResult: jobs[suite]?.compare || "missing",
+      report: reportPath && fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, "utf8")) : null,
+    };
+  }
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, renderConsolidatedComment(suites));
+  console.log(outFile);
 }
 
 function buildSelectionReport({ repo, base, head, discovery, coverage }) {
