@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { fallbackSelection, scopeBackend } from "./backend-scope.js";
+import { compareResults } from "./compare.js";
 import { collectCoverage } from "./coverage.js";
 import { dependentsOf, buildDependencyGraph } from "./dependencies.js";
 import { discover } from "./discover.js";
 import { changedFiles, resolveRef } from "./git.js";
+import { backendCiResult, waitForCiRun } from "./github-ci.js";
 import { renderReport } from "./report.js";
-import { runFullMapped, runSelected } from "./run.js";
+import { runBackendSelected, runFullMapped, runSelected } from "./run.js";
 import { selectTests } from "./select.js";
 
 function arg(name, fallback = null) {
@@ -20,63 +23,171 @@ function has(name) {
 }
 
 const command = process.argv[2];
-if (command !== "observe") {
-  console.error("Usage: runloom observe --repo PATH --base REF --head REF --out DIR [--coverage FILE] [--compare]");
+
+if (command === "observe") observe();
+else if (command === "collect") collect();
+else if (command === "select") select();
+else if (command === "run-selected") runSelectedCommand();
+else if (command === "compare-ci") await compareCi();
+else {
+  console.error("Usage: runloom observe|collect|select|run-selected|compare-ci");
   process.exit(1);
 }
 
-const repo = path.resolve(arg("--repo", ""));
-const baseRef = arg("--base", "HEAD~1");
-const headRef = arg("--head", "HEAD");
-const outDir = path.resolve(arg("--out", "observation"));
-const coveragePath = path.resolve(arg("--coverage", path.join(outDir, "coverage.json")));
+function observe() {
+  const repo = requiredRepo();
+  const base = resolveRef(repo, arg("--base", "HEAD~1"));
+  const head = resolveRef(repo, arg("--head", "HEAD"));
+  const outDir = path.resolve(arg("--out", "observation"));
+  const coveragePath = path.resolve(arg("--coverage", path.join(outDir, "coverage.json")));
+  const discovery = discover(repo);
+  fs.mkdirSync(outDir, { recursive: true });
 
-if (!repo) {
-  console.error("Missing --repo");
-  process.exit(1);
+  let coverage;
+  if (fs.existsSync(coveragePath) && !has("--refresh-coverage")) {
+    coverage = JSON.parse(fs.readFileSync(coveragePath, "utf8"));
+  } else {
+    coverage = collectCoverage(repo, discovery.tests, coveragePath);
+  }
+
+  const report = buildSelectionReport({ repo, base, head, discovery, coverage });
+  if (has("--compare")) {
+    const selectedTests = discovery.tests.filter((test) => report.selection.selected.some((item) => item.id === test.id));
+    const full = runFullMapped(repo, discovery.tests);
+    const selected = report.selection.fallback ? full : runSelected(repo, selectedTests);
+    const missed = full.failures.filter((id) => !report.selection.selected.some((item) => item.id === id));
+    report.comparison = { full, selected, missed };
+  }
+  writeReport(outDir, report);
 }
 
-const base = resolveRef(repo, baseRef);
-const head = resolveRef(repo, headRef);
-const discovery = discover(repo);
-fs.mkdirSync(outDir, { recursive: true });
-
-let coverage;
-if (fs.existsSync(coveragePath) && !has("--refresh-coverage")) {
-  coverage = JSON.parse(fs.readFileSync(coveragePath, "utf8"));
-} else {
-  coverage = collectCoverage(repo, discovery.tests, coveragePath);
+function collect() {
+  const repo = requiredRepo();
+  const outFile = path.resolve(arg("--out", "coverage.json"));
+  const discovery = scopedDiscovery(repo);
+  collectCoverage(repo, discovery.tests, outFile);
+  console.log(outFile);
 }
 
-const changed = changedFiles(repo, base, head);
-const graph = buildDependencyGraph(repo);
-const dependents = dependentsOf(graph, changed.filter((file) => !file.endsWith(".md")));
-const selection = selectTests({
-  repo,
-  base,
-  head,
-  discovery,
-  coverage,
-  dependents,
-  changed,
-});
+function select() {
+  const repo = requiredRepo();
+  const base = resolveRef(repo, arg("--base", "HEAD~1"));
+  const head = resolveRef(repo, arg("--head", "HEAD"));
+  const outDir = path.resolve(arg("--out", "selection"));
+  const coveragePath = arg("--coverage", "");
+  const discovery = discover(repo);
+  const changed = changedFiles(repo, base, head);
+  fs.mkdirSync(outDir, { recursive: true });
 
-const report = {
-  repository: repo,
-  base,
-  head,
-  discovery,
-  selection,
-};
+  let coverage = null;
+  if (coveragePath && fs.existsSync(coveragePath)) {
+    coverage = JSON.parse(fs.readFileSync(path.resolve(coveragePath), "utf8"));
+  }
 
-if (has("--compare")) {
-  const selectedTests = discovery.tests.filter((test) => selection.selected.some((item) => item.id === test.id));
-  const full = runFullMapped(repo, discovery.tests);
-  const selected = selection.fallback ? full : runSelected(repo, selectedTests);
-  const missed = full.failures.filter((id) => !selection.selected.some((item) => item.id === id));
-  report.comparison = { full, selected, missed };
+  const scoped = scopeBackend({ discovery, coverage, changed });
+  let selection;
+  if (!coverage) {
+    selection = fallbackSelection(
+      scoped.discovery,
+      "No coverage map was available for the base revision.",
+      scoped.changed,
+    );
+  } else {
+    selection = selectTests({
+      repo,
+      base,
+      head,
+      discovery: scoped.discovery,
+      coverage: scoped.coverage,
+      dependents: dependentsOf(buildDependencyGraph(repo), scoped.changed.filter((file) => !file.endsWith(".md"))),
+      changed: scoped.changed,
+    });
+    selection.mode = "selective-execution";
+  }
+
+  const report = {
+    repository: repo,
+    base,
+    head,
+    discovery: scoped.discovery,
+    selection,
+    suite: "backend",
+    changed,
+    ignoredChanged: changed.filter((file) => !scoped.changed.includes(file)),
+  };
+  writeReport(outDir, report);
 }
 
-fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 2));
-fs.writeFileSync(path.join(outDir, "report.md"), renderReport(report));
-console.log(path.join(outDir, "report.md"));
+function runSelectedCommand() {
+  const repo = requiredRepo();
+  const selectionPath = path.resolve(arg("--selection", ""));
+  const outFile = path.resolve(arg("--out", "selected-result.json"));
+  if (!selectionPath || !fs.existsSync(selectionPath)) {
+    console.error("Missing --selection report.json");
+    process.exit(1);
+  }
+  const report = JSON.parse(fs.readFileSync(selectionPath, "utf8"));
+  const discovery = discover(repo);
+  const selectedTests = discovery.tests.filter((test) => report.selection.selected.some((item) => item.id === test.id));
+  const result = runBackendSelected(repo, selectedTests);
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, JSON.stringify(result, null, 2));
+  console.log(outFile);
+  if (result.status !== "passed") process.exit(1);
+}
+
+async function compareCi() {
+  const selectionPath = path.resolve(arg("--selection", ""));
+  const selectedPath = path.resolve(arg("--selected", ""));
+  const outDir = path.resolve(arg("--out", "comparison"));
+  const owner = arg("--owner", process.env.GITHUB_REPOSITORY_OWNER || "");
+  const repoName = arg("--repo-name", (process.env.GITHUB_REPOSITORY || "").split("/")[1] || "");
+  const headSha = arg("--head-sha", process.env.GITHUB_SHA || "");
+  const token = process.env.GITHUB_TOKEN || "";
+  if (!selectionPath || !selectedPath || !owner || !repoName || !headSha || !token) {
+    console.error("compare-ci needs --selection, --selected, repository, head SHA, and GITHUB_TOKEN");
+    process.exit(1);
+  }
+
+  const report = JSON.parse(fs.readFileSync(selectionPath, "utf8"));
+  const selectedRun = JSON.parse(fs.readFileSync(selectedPath, "utf8"));
+  const run = await waitForCiRun({ owner, repo: repoName, headSha, token });
+  const fullCi = run
+    ? await backendCiResult({ owner, repo: repoName, runId: run.id, token })
+    : { status: "unknown", durationMs: null, failures: [], runId: null, jobs: [] };
+  report.selectedRun = selectedRun;
+  report.fullCi = fullCi;
+  report.ciComparison = compareResults({ selection: report.selection, selectedRun, fullCi });
+  writeReport(outDir, report);
+  if (report.ciComparison.missed.length) process.exitCode = 0;
+}
+
+function buildSelectionReport({ repo, base, head, discovery, coverage }) {
+  const changed = changedFiles(repo, base, head);
+  const graph = buildDependencyGraph(repo);
+  const dependents = dependentsOf(graph, changed.filter((file) => !file.endsWith(".md")));
+  const selection = selectTests({ repo, base, head, discovery, coverage, dependents, changed });
+  return { repository: repo, base, head, discovery, selection };
+}
+
+function scopedDiscovery(repo) {
+  const discovery = discover(repo);
+  if (arg("--suite", "") !== "backend") return discovery;
+  return scopeBackend({ discovery, coverage: { tests: {} }, changed: [] }).discovery;
+}
+
+function writeReport(outDir, report) {
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 2));
+  fs.writeFileSync(path.join(outDir, "report.md"), renderReport(report));
+  console.log(path.join(outDir, "report.md"));
+}
+
+function requiredRepo() {
+  const repo = path.resolve(arg("--repo", ""));
+  if (!repo) {
+    console.error("Missing --repo");
+    process.exit(1);
+  }
+  return repo;
+}

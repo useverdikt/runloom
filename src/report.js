@@ -5,7 +5,11 @@ export function renderReport(report) {
   lines.push(`Repository: ${report.repository}`);
   lines.push(`Base: ${report.base}`);
   lines.push(`Head: ${report.head}`);
-  lines.push(`Mode: observation. The existing full suite remains mandatory.`);
+  lines.push(
+    report.selection.mode === "selective-execution"
+      ? `Mode: selective execution. The existing full suite remains mandatory.`
+      : `Mode: observation. The existing full suite remains mandatory.`,
+  );
   lines.push("");
   lines.push(`## Selection`);
   lines.push("");
@@ -37,8 +41,14 @@ export function renderReport(report) {
   lines.push("");
   lines.push(`## Changed files`);
   lines.push("");
-  for (const file of report.selection.changed) lines.push(`- ${file}`);
+  for (const file of report.changed || report.selection.changed) lines.push(`- ${file}`);
   lines.push("");
+  if (report.ignoredChanged?.length) {
+    lines.push(`## Outside this backend experiment`);
+    lines.push("");
+    for (const file of report.ignoredChanged) lines.push(`- ${file}`);
+    lines.push("");
+  }
   if (report.comparison) {
     lines.push(`## Full-suite comparison`);
     lines.push("");
@@ -51,6 +61,19 @@ export function renderReport(report) {
     lines.push(`Time saving is recorded only. It is not a pass or fail on this harness.`);
     lines.push("");
   }
+  if (report.ciComparison) {
+    const comparison = report.ciComparison;
+    lines.push(`## CI comparison`);
+    lines.push("");
+    lines.push(`Selected backend tests: ${comparison.selectedStatus} in ${formatMs(comparison.selectedDurationMs)}`);
+    lines.push(`Full backend CI: ${comparison.fullStatus} in ${formatMs(comparison.fullDurationMs)}`);
+    lines.push(`Fallback: ${comparison.fallback ? "yes" : "no"}`);
+    lines.push(`Missed failures: ${comparison.missed.length}`);
+    for (const miss of comparison.missed) lines.push(`- ${miss}`);
+    lines.push("");
+    lines.push(`The existing full suite remains mandatory. This comparison does not change required checks.`);
+    lines.push("");
+  }
   lines.push(`## Suites discovered`);
   lines.push("");
   for (const [suite, count] of Object.entries(report.discovery.suites)) {
@@ -58,4 +81,9 @@ export function renderReport(report) {
   }
   lines.push("");
   return lines.join("\n");
+}
+
+function formatMs(value) {
+  if (value == null) return "unknown";
+  return `${value} ms`;
 }

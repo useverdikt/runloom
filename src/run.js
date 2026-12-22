@@ -33,6 +33,42 @@ export function runFullMapped(repo, tests) {
   return runSelected(repo, tests);
 }
 
+export function runBackendSelected(repo, tests) {
+  const started = Date.now();
+  const selected = tests.filter((test) => test.suite === "backend" && test.framework === "node:test");
+  if (!selected.length) {
+    return { status: "passed", durationMs: Date.now() - started, failures: [], files: [] };
+  }
+  const cwd = path.join(repo, "backend");
+  const relatives = selected.map((test) => path.relative(cwd, path.join(repo, test.id)));
+  try {
+    execFileSync(process.execPath, ["--test-concurrency=1", "--test", ...relatives], {
+      cwd,
+      env: { ...process.env, ...BACKEND_ENV },
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    return {
+      status: "passed",
+      durationMs: Date.now() - started,
+      failures: [],
+      files: selected.map((test) => test.id),
+    };
+  } catch (error) {
+    const output = `${error.stdout || ""}\n${error.stderr || ""}`;
+    const failures = selected
+      .filter((test) => output.includes(path.basename(test.id)))
+      .map((test) => test.id);
+    return {
+      status: "failed",
+      durationMs: Date.now() - started,
+      failures: failures.length ? failures : selected.map((test) => test.id),
+      files: selected.map((test) => test.id),
+      detail: output.slice(-2000),
+    };
+  }
+}
+
 function runOne(repo, test) {
   if (test.framework === "vitest") {
     const cwd = test.id.startsWith("frontend/") ? path.join(repo, "frontend") : repo;

@@ -2,7 +2,7 @@
 
 Runloom is the product repository for CI Intelligence.
 
-Milestone one is coverage-backed test selection in observation mode. The existing full suite stays mandatory. This repository does not replace GitHub Actions, and it does not decide whether a change or a release has enough evidence. Those questions belong to Proofline and Verdikt.
+Milestone one is coverage-backed test selection. Milestone two executes a selected backend suite in Verdikt CI. The existing full suite stays mandatory. This repository does not replace GitHub Actions, and it does not decide whether a change or a release has enough evidence. Those questions belong to Proofline and Verdikt.
 
 ## What this milestone does
 
@@ -38,3 +38,20 @@ node src/cli.js observe --repo /path/to/Verdikt --base BASE --head HEAD --out ob
 Coverage is written to `observation/coverage.json` and reused unless `--refresh-coverage` is set. Collect coverage on the base revision. The report is observation only.
 
 Recorded harness results are in `reports/RESULTS.md`.
+
+## Selective backend execution
+
+`select` reads a coverage map and writes a backend selection. It does not collect coverage. If the map is missing, selection falls back to the full backend suite.
+
+`run-selected` executes the selected backend files with `node --test`.
+
+`compare-ci` finds the matching Verdikt CI run by pull-request head SHA and records missed failures and timings.
+
+```bash
+node src/cli.js collect --repo /path/to/Verdikt --suite backend --out coverage.json
+node src/cli.js select --repo /path/to/Verdikt --base BASE --head HEAD --coverage coverage.json --out selection
+node src/cli.js run-selected --repo /path/to/Verdikt --selection selection/report.json --out selected-result.json
+```
+
+The Verdikt workflow files are in `integrations/verdikt/`. They check out a private GitHub mirror of this repository at a pinned commit. Origin remains the source of truth.
+
