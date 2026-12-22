@@ -1,11 +1,13 @@
 # Verdikt integration
 
-These workflows are the milestone two experiment. They are not installed until they are added to `useverdikt/Verdikt`.
+These workflows are the Verdikt CI experiment. They are not installed until they are added to `useverdikt/Verdikt`.
 
 - `runloom-coverage.yml` collects a backend coverage map on `main`.
 - `runloom-backend.yml` selects and runs backend tests on a pull request, then compares that run with the matching `ci.yml` run for the same head SHA.
+- `runloom-playwright-coverage.yml` collects a Playwright coverage map on `main`.
+- `runloom-playwright.yml` selects and runs Playwright specs on a pull request, then compares that run with `Frontend (Playwright)` for the same head SHA.
 
-The existing `ci.yml` workflow stays unchanged. These checks are not required.
+The existing `ci.yml` workflow stays unchanged. These checks are not required. The full backend suite and the full Playwright job stay mandatory.
 
 ## Mirror access
 

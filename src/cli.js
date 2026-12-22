@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { fallbackSelection, scopeBackend } from "./backend-scope.js";
+import { fallbackSelection, scopeBackend, scopePlaywright } from "./backend-scope.js";
 import { compareResults } from "./compare.js";
 import { collectCoverage } from "./coverage.js";
 import { dependentsOf, buildDependencyGraph } from "./dependencies.js";
 import { discover } from "./discover.js";
 import { changedFiles, resolveRef } from "./git.js";
-import { backendCiResult, waitForCiRun } from "./github-ci.js";
+import { backendCiResult, playwrightCiResult, waitForCiRun } from "./github-ci.js";
 import { renderReport } from "./report.js";
-import { runBackendSelected, runFullMapped, runSelected } from "./run.js";
+import { runBackendSelected, runFullMapped, runPlaywrightSelected, runSelected } from "./run.js";
 import { selectTests } from "./select.js";
 
 function arg(name, fallback = null) {
@@ -84,7 +84,10 @@ function select() {
     coverage = JSON.parse(fs.readFileSync(path.resolve(coveragePath), "utf8"));
   }
 
-  const scoped = scopeBackend({ discovery, coverage, changed });
+  const suite = selectedSuite();
+  const scoped = suite === "playwright"
+    ? scopePlaywright({ discovery, coverage, changed })
+    : scopeBackend({ discovery, coverage, changed });
   let selection;
   if (!coverage) {
     selection = fallbackSelection(
@@ -111,7 +114,7 @@ function select() {
     head,
     discovery: scoped.discovery,
     selection,
-    suite: "backend",
+    suite,
     changed,
     ignoredChanged: changed.filter((file) => !scoped.changed.includes(file)),
   };
@@ -129,7 +132,10 @@ function runSelectedCommand() {
   const report = JSON.parse(fs.readFileSync(selectionPath, "utf8"));
   const discovery = discover(repo);
   const selectedTests = discovery.tests.filter((test) => report.selection.selected.some((item) => item.id === test.id));
-  const result = runBackendSelected(repo, selectedTests);
+  const suite = report.suite || "backend";
+  const result = suite === "playwright"
+    ? runPlaywrightSelected(repo, selectedTests)
+    : runBackendSelected(repo, selectedTests);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, JSON.stringify(result, null, 2));
   console.log(outFile);
@@ -151,13 +157,16 @@ async function compareCi() {
 
   const report = JSON.parse(fs.readFileSync(selectionPath, "utf8"));
   const selectedRun = JSON.parse(fs.readFileSync(selectedPath, "utf8"));
+  const suite = report.suite || "backend";
   const run = await waitForCiRun({ owner, repo: repoName, headSha, token });
   const fullCi = run
-    ? await backendCiResult({ owner, repo: repoName, runId: run.id, token })
+    ? suite === "playwright"
+      ? await playwrightCiResult({ owner, repo: repoName, runId: run.id, token })
+      : await backendCiResult({ owner, repo: repoName, runId: run.id, token })
     : { status: "unknown", durationMs: null, failures: [], runId: null, jobs: [] };
   report.selectedRun = selectedRun;
   report.fullCi = fullCi;
-  report.ciComparison = compareResults({ selection: report.selection, selectedRun, fullCi });
+  report.ciComparison = compareResults({ selection: report.selection, selectedRun, fullCi, suite });
   writeReport(outDir, report);
   if (report.ciComparison.missed.length) process.exitCode = 0;
 }
@@ -172,8 +181,23 @@ function buildSelectionReport({ repo, base, head, discovery, coverage }) {
 
 function scopedDiscovery(repo) {
   const discovery = discover(repo);
-  if (arg("--suite", "") !== "backend") return discovery;
-  return scopeBackend({ discovery, coverage: { tests: {} }, changed: [] }).discovery;
+  const suite = arg("--suite", "");
+  if (suite === "backend") return scopeBackend({ discovery, coverage: { tests: {} }, changed: [] }).discovery;
+  if (suite === "playwright") return scopePlaywright({ discovery, coverage: { tests: {} }, changed: [] }).discovery;
+  if (suite) {
+    console.error("Unsupported --suite. Use backend or playwright.");
+    process.exit(1);
+  }
+  return discovery;
+}
+
+function selectedSuite() {
+  const suite = arg("--suite", "backend");
+  if (suite !== "backend" && suite !== "playwright") {
+    console.error("Unsupported --suite. Use backend or playwright.");
+    process.exit(1);
+  }
+  return suite;
 }
 
 function writeReport(outDir, report) {

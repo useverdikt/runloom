@@ -33,6 +33,18 @@ export function runFullMapped(repo, tests) {
   return runSelected(repo, tests);
 }
 
+export function runPlaywrightSelected(repo, tests) {
+  const started = Date.now();
+  const selected = tests.filter((test) => test.framework === "playwright");
+  const failures = runPlaywright(repo, selected);
+  return {
+    status: failures.length ? "failed" : "passed",
+    durationMs: Date.now() - started,
+    failures,
+    files: selected.map((test) => test.id),
+  };
+}
+
 export function runBackendSelected(repo, tests) {
   const started = Date.now();
   const selected = tests.filter((test) => test.suite === "backend" && test.framework === "node:test");

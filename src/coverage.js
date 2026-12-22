@@ -134,14 +134,17 @@ function collectPlaywright(repo, test) {
     waitForPort(5174, true);
     const relative = path.relative(frontend, path.join(repo, test.id));
     try {
+      const playwrightEnv = {
+        ...process.env,
+        ...BACKEND_ENV,
+        RUNLOOM_BROWSER_COVERAGE: browserDir,
+        NODE_OPTIONS: appendNodeOption(process.env.NODE_OPTIONS, `--import ${PLAYWRIGHT_REGISTER}`),
+      };
+      // GitHub Actions sets CI=true, which stops Playwright reusing the coverage servers.
+      delete playwrightEnv.CI;
       execFileSync("npx", ["playwright", "test", relative, "--workers=1", "--reporter=line"], {
         cwd: frontend,
-        env: {
-          ...process.env,
-          ...BACKEND_ENV,
-          RUNLOOM_BROWSER_COVERAGE: browserDir,
-          NODE_OPTIONS: appendNodeOption(process.env.NODE_OPTIONS, `--import ${PLAYWRIGHT_REGISTER}`),
-        },
+        env: playwrightEnv,
         encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"],
       });
