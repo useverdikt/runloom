@@ -9,7 +9,7 @@ export function compareResults({ selection, selectedRun, fullCi, suite = "backen
   }
 
   const suiteMiss = fullCi.status === "failed" && fullFailures.length === 0 && selectedRun.status !== "failed";
-  const suiteLabel = suite === "playwright" ? "Playwright suite" : "backend suite";
+  const suiteLabel = suite === "playwright" ? "Playwright suite" : suite === "vitest" ? "Vitest suite" : "backend suite";
   if (suiteMiss) missed.push(`${suiteLabel} failed, and the failing files could not be identified`);
 
   return {
@@ -33,6 +33,21 @@ export function failedBackendFiles(log) {
   for (const pattern of patterns) {
     for (const match of text.matchAll(pattern)) {
       files.add(`backend/test/${match[1]}`);
+    }
+  }
+  return [...files].sort();
+}
+
+export function failedVitestFiles(log) {
+  const files = new Set();
+  const text = String(log || "").replace(/\u001b\[[0-9;]*m/g, "");
+  const patterns = [
+    /(?:FAIL|Failed)\s+(?:frontend\/)?(src\/[A-Za-z0-9._/-]+\.test\.(?:js|jsx))/g,
+    /(?:❯|×|✘)\s+(?:frontend\/)?(src\/[A-Za-z0-9._/-]+\.test\.(?:js|jsx))/g,
+  ];
+  for (const pattern of patterns) {
+    for (const match of text.matchAll(pattern)) {
+      files.add(`frontend/${match[1]}`);
     }
   }
   return [...files].sort();

@@ -8,6 +8,10 @@ export function isPlaywrightRelevant(file) {
   return file.startsWith("frontend/") || file.startsWith("backend/") || file.startsWith("shared/");
 }
 
+export function isVitestRelevant(file) {
+  return file.startsWith("frontend/") || file.startsWith("shared/");
+}
+
 export function scopeBackend({ discovery, coverage, changed }) {
   return scopeSuite({
     discovery,
@@ -28,6 +32,23 @@ export function scopePlaywright({ discovery, coverage, changed }) {
     framework: "playwright",
     relevant: isPlaywrightRelevant,
   });
+}
+
+export function scopeVitest({ discovery, coverage, changed }) {
+  return scopeSuite({
+    discovery,
+    coverage,
+    changed,
+    suite: "frontend",
+    framework: "vitest",
+    relevant: isVitestRelevant,
+  });
+}
+
+export function coverageIsInsufficient(discovery, coverage) {
+  const tests = discovery?.tests || [];
+  if (!tests.length) return false;
+  return !tests.some((test) => coverage?.tests?.[test.id]?.status === "collected");
 }
 
 export function scopeSuite({ discovery, coverage, changed, suite, framework, relevant }) {

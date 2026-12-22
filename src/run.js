@@ -45,6 +45,50 @@ export function runPlaywrightSelected(repo, tests) {
   };
 }
 
+export function runVitestSelected(repo, tests) {
+  const started = Date.now();
+  const selected = tests.filter((test) => test.suite === "frontend" && test.framework === "vitest");
+  if (!selected.length) {
+    return { status: "passed", durationMs: Date.now() - started, failures: [], files: [] };
+  }
+  const cwd = path.join(repo, "frontend");
+  const relatives = selected.map((test) => path.relative(cwd, path.join(repo, test.id)));
+  try {
+    execFileSync("npx", ["vitest", "run", ...relatives], {
+      cwd,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    return {
+      status: "passed",
+      durationMs: Date.now() - started,
+      failures: [],
+      files: selected.map((test) => test.id),
+    };
+  } catch (error) {
+    const failures = [];
+    for (const test of selected) {
+      const relative = path.relative(cwd, path.join(repo, test.id));
+      try {
+        execFileSync("npx", ["vitest", "run", relative], {
+          cwd,
+          stdio: "ignore",
+        });
+      } catch {
+        failures.push(test.id);
+      }
+    }
+    const output = `${error.stdout || ""}\n${error.stderr || ""}`;
+    return {
+      status: "failed",
+      durationMs: Date.now() - started,
+      failures: failures.length ? failures : selected.map((test) => test.id),
+      files: selected.map((test) => test.id),
+      detail: output.slice(-2000),
+    };
+  }
+}
+
 export function runBackendSelected(repo, tests) {
   const started = Date.now();
   const selected = tests.filter((test) => test.suite === "backend" && test.framework === "node:test");

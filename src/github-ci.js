@@ -1,4 +1,4 @@
-import { failedBackendFiles, failedPlaywrightFiles } from "./compare.js";
+import { failedBackendFiles, failedPlaywrightFiles, failedVitestFiles } from "./compare.js";
 
 const API = "https://api.github.com";
 
@@ -52,6 +52,40 @@ export async function backendCiResult({ owner, repo, runId, token }) {
       startedAt: job.started_at,
       completedAt: job.completed_at,
     })),
+  };
+}
+
+export async function vitestCiResult({ owner, repo, runId, token }) {
+  const jobsPayload = await githubJson(`${API}/repos/${owner}/${repo}/actions/runs/${runId}/jobs?per_page=100`, token);
+  const jobs = jobsPayload.jobs || [];
+  const job = jobs.find((item) => item.name === "Frontend (Vitest)");
+  const failures = new Set();
+
+  if (job && job.conclusion !== "success") {
+    const log = await githubText(`${API}/repos/${owner}/${repo}/actions/jobs/${job.id}/logs`, token);
+    for (const file of failedVitestFiles(log)) failures.add(file);
+  }
+
+  const started = Date.parse(job?.started_at);
+  const finished = Date.parse(job?.completed_at);
+  const durationMs = Number.isFinite(started) && Number.isFinite(finished) ? finished - started : null;
+  const status = !job ? "unknown" : job.conclusion === "success" ? "passed" : "failed";
+
+  return {
+    status,
+    durationMs,
+    failures: [...failures].sort(),
+    runId,
+    jobs: job
+      ? [
+          {
+            name: job.name,
+            conclusion: job.conclusion,
+            startedAt: job.started_at,
+            completedAt: job.completed_at,
+          },
+        ]
+      : [],
   };
 }
 

@@ -2,7 +2,7 @@
 
 Runloom is the product repository for CI Intelligence.
 
-Milestone one is coverage-backed test selection. Milestone two executes a selected backend suite in Verdikt CI. The existing full suite stays mandatory. This repository does not replace GitHub Actions, and it does not decide whether a change or a release has enough evidence. Those questions belong to Proofline and Verdikt.
+Milestone one is coverage-backed test selection. Later work executes a selected backend, Playwright, or Vitest suite in Verdikt CI. The existing full suite stays mandatory. This repository does not replace GitHub Actions, and it does not decide whether a change or a release has enough evidence. Those questions belong to Proofline and Verdikt.
 
 ## What this milestone does
 
@@ -39,13 +39,13 @@ Coverage is written to `observation/coverage.json` and reused unless `--refresh-
 
 Recorded harness results are in `reports/RESULTS.md`.
 
-## Selective backend and Playwright execution
+## Selective backend, Playwright, and Vitest execution
 
-`select` reads a coverage map and writes a selection. The default suite is backend. Pass `--suite playwright` to select Playwright specs. It does not collect coverage. If the map is missing, selection falls back to the full suite for that experiment.
+`select` reads a coverage map and writes a selection. The default suite is backend. Pass `--suite playwright` to select Playwright specs, or `--suite vitest` to select frontend Vitest files. It does not collect coverage. If the map is missing, or the map has no collected coverage for that suite, selection falls back to the full suite for that experiment. A changed production file with no collected coverage also falls back.
 
-`run-selected` executes the selected files. Backend files run with `node --test`. Playwright specs run with Playwright.
+`run-selected` executes the selected files. Backend files run with `node --test`. Playwright specs run with Playwright. Vitest files run with Vitest.
 
-`compare-ci` finds the matching Verdikt CI run by pull-request head SHA and records missed failures and timings. Backend comparison reads the backend shards. Playwright comparison reads `Frontend (Playwright)`. The pull request comment states what ran, how long it took, how that compared with full CI, and whether anything was missed or the selection fell back. Test lists stay in the technical details.
+`compare-ci` finds the matching Verdikt CI run by pull-request head SHA and records missed failures and timings. Backend comparison reads the backend shards. Playwright comparison reads `Frontend (Playwright)`. Vitest comparison reads `Frontend (Vitest)`. The pull request comment states what ran, how long it took, how that compared with full CI, and whether anything was missed or the selection fell back. A fallback is labelled as a full-suite fallback. Zero selected tests are labelled separately. Test lists stay in the technical details.
 
 ```bash
 node src/cli.js collect --repo /path/to/Verdikt --suite backend --out coverage.json
@@ -53,6 +53,8 @@ node src/cli.js select --repo /path/to/Verdikt --base BASE --head HEAD --coverag
 node src/cli.js run-selected --repo /path/to/Verdikt --selection selection/report.json --out selected-result.json
 node src/cli.js collect --repo /path/to/Verdikt --suite playwright --out playwright-coverage.json
 node src/cli.js select --repo /path/to/Verdikt --suite playwright --base BASE --head HEAD --coverage playwright-coverage.json --out playwright-selection
+node src/cli.js collect --repo /path/to/Verdikt --suite vitest --out vitest-coverage.json
+node src/cli.js select --repo /path/to/Verdikt --suite vitest --base BASE --head HEAD --coverage vitest-coverage.json --out vitest-selection
 ```
 
 The Verdikt workflow files are in `integrations/verdikt/`. They check out public `useverdikt/Runloom` at a pinned commit. Origin `josephajilore/Runloom` remains the source of truth. `scripts/sync-github-mirror.sh` copies Origin to that mirror.

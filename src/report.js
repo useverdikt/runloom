@@ -44,7 +44,7 @@ export function renderReport(report) {
   for (const file of report.changed || report.selection.changed) lines.push(`- ${file}`);
   lines.push("");
   if (report.ignoredChanged?.length) {
-    const experiment = report.suite === "playwright" ? "Playwright" : "backend";
+    const experiment = report.suite === "playwright" ? "Playwright" : report.suite === "vitest" ? "Vitest" : "backend";
     lines.push(`## Outside this ${experiment} experiment`);
     lines.push("");
     for (const file of report.ignoredChanged) lines.push(`- ${file}`);
@@ -66,8 +66,16 @@ export function renderReport(report) {
     const comparison = report.ciComparison;
     lines.push(`## CI comparison`);
     lines.push("");
-    const selectedLabel = report.suite === "playwright" ? "Selected Playwright specs" : "Selected backend tests";
-    const fullLabel = report.suite === "playwright" ? "Full Playwright CI" : "Full backend CI";
+    const selectedLabel = report.suite === "playwright"
+      ? "Selected Playwright specs"
+      : report.suite === "vitest"
+        ? "Selected Vitest tests"
+        : "Selected backend tests";
+    const fullLabel = report.suite === "playwright"
+      ? "Full Playwright CI"
+      : report.suite === "vitest"
+        ? "Full Vitest CI"
+        : "Full backend CI";
     lines.push(`${selectedLabel}: ${comparison.selectedStatus} in ${formatMs(comparison.selectedDurationMs)}`);
     lines.push(`${fullLabel}: ${comparison.fullStatus} in ${formatMs(comparison.fullDurationMs)}`);
     lines.push(`Fallback: ${comparison.fallback ? "yes" : "no"}`);
@@ -92,7 +100,7 @@ function formatMs(value) {
 }
 
 export function renderCiComment(report) {
-  const suite = report.suite === "playwright" ? "playwright" : "backend";
+  const suite = report.suite === "playwright" || report.suite === "vitest" ? report.suite : "backend";
   const copy = suiteCopy(suite);
   const comparison = report.ciComparison || {};
   const selection = report.selection || {};
@@ -164,6 +172,9 @@ function suiteCopy(suite) {
   if (suite === "playwright") {
     return { title: "Playwright", unit: "specs", discovered: "Playwright spec files" };
   }
+  if (suite === "vitest") {
+    return { title: "Vitest", unit: "test files", discovered: "Vitest test files" };
+  }
   return { title: "Backend", unit: "test files", discovered: "backend test files" };
 }
 
@@ -189,12 +200,12 @@ function interpretation({ copy, fallback, selectedCount, fullCount, missed, comp
     paragraphs.push(
       `This was a fallback run, not selective test reduction. A faster time does not yet prove that Runloom can safely select fewer ${copy.unit}.`,
     );
+  } else if (selectedCount === 0) {
+    paragraphs.push(`No ${copy.unit} were selected for this change. Full CI still ran the complete suite.`);
   } else if (selectedCount < fullCount) {
     paragraphs.push(
       `Runloom selected ${selectedCount} of ${fullCount} ${copy.unit}. The comparison found no missed failures.`,
     );
-  } else if (selectedCount === 0) {
-    paragraphs.push(`No ${copy.unit} were selected for this change. Full CI still ran the complete suite.`);
   } else {
     paragraphs.push(`Runloom selected the full ${copy.title} suite for this change. The comparison found no missed failures.`);
   }
