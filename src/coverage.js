@@ -53,8 +53,7 @@ function collectNodeTest(repo, test) {
       stdio: ["ignore", "pipe", "pipe"],
     });
   } catch (error) {
-    const detail = error.stderr || error.stdout || error.message;
-    throw new Error(`Test file failed while collecting coverage: ${String(detail).slice(0, 400)}`);
+    throw new Error(`Test file failed while collecting coverage: ${failureDetail(error)}`);
   }
   const parsed = readV8Coverage(repo, coverageDir);
   fs.rmSync(coverageDir, { recursive: true, force: true });
@@ -85,8 +84,7 @@ function collectVitest(repo, test) {
       },
     );
   } catch (error) {
-    const detail = error.stderr || error.stdout || error.message;
-    throw new Error(`Vitest coverage failed: ${String(detail).slice(0, 400)}`);
+    throw new Error(`Vitest coverage failed: ${failureDetail(error)}`);
   }
   const coveragePath = path.join(reports, "coverage-final.json");
   const payload = JSON.parse(fs.readFileSync(coveragePath, "utf8"));
@@ -148,8 +146,7 @@ function collectPlaywright(repo, test) {
         stdio: ["ignore", "pipe", "pipe"],
       });
     } catch (error) {
-      const detail = error.stderr || error.stdout || error.message;
-      throw new Error(`Playwright coverage failed: ${String(detail).slice(0, 400)}`);
+      throw new Error(`Playwright coverage failed: ${failureDetail(error)}`);
     }
   } finally {
     stopServers(servers);
@@ -288,6 +285,16 @@ function browserProjectPath(repo, url) {
     return null;
   }
   return null;
+}
+
+function failureDetail(error) {
+  const text = String(error.stderr || error.stdout || error.message || error);
+  const useful = text
+    .split("\n")
+    .filter((line) => !/NO_COLOR|FORCE_COLOR|trace-warnings/.test(line))
+    .join("\n")
+    .trim();
+  return useful.slice(-800);
 }
 
 function appendNodeOption(current, option) {
