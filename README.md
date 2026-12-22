@@ -12,7 +12,7 @@ Milestone one is coverage-backed test selection in observation mode. The existin
 4. Recommends tests that executed the changed lines.
 5. Writes a report of selected tests, excluded tests, reasons, uncertainty, and fallback.
 
-Playwright tests are not coverage-mapped yet. The report says so, and none of them are excluded.
+Playwright coverage is collected from the browser and from the API process started for the end-to-end run. Generated browser scripts are mapped back to the original frontend lines. A Playwright spec is excluded only when that coverage was collected and the spec did not execute the changed lines. If Playwright coverage fails, the spec stays selected and the report names the gap.
 
 A change with no coverage, a new source file, or a file outside the mapped set falls back to the full discovered suite.
 
@@ -26,6 +26,8 @@ The first experiment uses `useverdikt/Verdikt` as a technical harness only.
 - A miss is silent only if the report failed to fall back or to name the gap.
 - Time saving is recorded. It is not a pass or fail, because recent Verdikt pull-request CI is about 1.6 minutes.
 
+Proofline was assessed separately. It can be used for local observation. It cannot replay historical CI failures.
+
 ## Run
 
 ```bash
@@ -35,4 +37,4 @@ node src/cli.js observe --repo /path/to/Verdikt --base BASE --head HEAD --out ob
 
 Coverage is written to `observation/coverage.json` and reused unless `--refresh-coverage` is set. Collect coverage on the base revision. The report is observation only.
 
-Recorded harness results are in `reports/RESULTS.md`. Those results include a green subset, a full-suite fallback, and a historical backend failure that the selected tests still caught.
+Recorded harness results are in `reports/RESULTS.md`.

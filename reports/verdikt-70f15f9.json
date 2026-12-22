@@ -1,0 +1,2572 @@
+{
+  "repository": "/tmp/vd-g70",
+  "base": "204b803d8d6e873885995bcc7aa57ae7f63cce41",
+  "head": "70f15f974c6cab817029c1b9612f3e75a7837697",
+  "discovery": {
+    "languages": [
+      "JavaScript"
+    ],
+    "frameworks": [
+      "node:test",
+      "vitest",
+      "playwright"
+    ],
+    "tests": [
+      {
+        "id": "backend/test/adversarialCertification.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/aiClientTimeout.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.agentic.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.auth.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.authMembers.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.calibration.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.calibrationE2E.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.escalation.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.gateIdentity.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.ingest.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.integrationReadiness.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.postVerdictEffects.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.publicCert.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.releases.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.requestValidation.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/api.signalDefinitions.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/apiErrorContractUsage.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/auditChainDag.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/authzIsolation.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/bypassMerge.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/calibrationSuggestions.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/certSignerKeyVersion.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/certificationSnapshotRetry.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/certifiedGateSnapshot.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/collectionSweep.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/collectionSweepClaims.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/emailHttp.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/escalationSlaSweep.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/evidenceIndependence.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/evidenceQuality.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/gateActionTransitions.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/gateAudit.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/gateBlockers.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/gateContext.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/gateEnforcement.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/githubReleaseClassification.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/historicalBugs.property.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/integrationPullStatus.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/invariants.formal.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/lifecycleTransitions.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/loopReadiness.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/minorStateDefects.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/observability.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/outboundEffectLegacyObservation.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/outboundEffectOutbox.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/outboundEffectOverride.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/outboundEffectReadiness.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/outboundEffectShadowWorker.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/outboundEffectSweep.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/outboundHttp.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/outboxDeliveryGuarantees.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p0Fixes.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p1TransactionFixes.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p3FailureSeams.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p4Consistency.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p5Polish.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p7Backend.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p8AuditCleanup.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/prodIngestLock.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/productionOutcomeIntegrity.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/provenance.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/rateLimit.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/recommendationEngine.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseBrief.integration.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseBrief.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseCallback.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseGateFailedSignals.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseIdentity.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseIdentityCanonical.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/remediationDebt.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/requestValidation.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/resolveGateEvidence.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/riskAdaptiveSignals.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/routeAuthAudit.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/routeHumanSessionGaps.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/runMigrations.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/safeJson.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/secureConfig.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/securityContractMappers.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalIngestIdempotency.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalIngestUnified.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalReliability.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalSourcesPanel.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/sseCrossReplica.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/startupMode.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/stateMachineTransitions.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/sweepGuarantees.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/thresholdScope.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/trustHardening.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.apiError.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.auditExport.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.auditIntegrityCheck.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.authLogin.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.certSignerEd25519.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.csrf.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.falseCertificationRate.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.independentVerify.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.intelligence.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.pgSsl.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.releaseRevoke.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.verdict.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/unit.webhooks.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/vcsFindings.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/vcsMonitorFailure.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/vcsMonitorSweepClaims.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/vcsMonitoringRepair.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/vcsWriteback.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/verdictMath.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/worker.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/app/main/appMainLogic.roles.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/app/main/appMainLogic.verdict.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/auth/session.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/components/release/dashboard/releaseDashboardUtils.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/apiBase.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/apiClient.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/apiErrorCopy.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/auditIntegrityDisplay.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/loopReadinessUi.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/projectEnv.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/publicCertLinks.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/recommendedPack.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseAlignmentMeta.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseBriefApi.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseDetailRefresh.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseFocusQuery.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseSourceLanes.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseStatus.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/serverVerdict.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/severityThresholds.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/signalProvenance.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/simulatorMandatorySignals.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/simulatorSignalDefinitions.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/thresholdBounds.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/thresholdLocalState.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/trendChart.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/trustSurface.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/verdictColors.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/verdiktMcp.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspacePrefs.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspaceResourceCache.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspaceSetupChecklist.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspaceSignalUi.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/intelligence/alignmentTableCopy.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/intelligence/panelLoad.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/onboarding/onboardingUtils.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsSaveTransforms.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsWorkspaceModel.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/queries/invalidateWorkspace.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/queries/useReleaseDetailQuery.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/queries/useReleaseSummaryQueries.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/queries/workspaceKeys.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "mcp/src/client.test.js",
+        "suite": "mcp",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "mcp/src/gateFormat.test.js",
+        "suite": "mcp",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "mcp/src/session.test.js",
+        "suite": "mcp",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/advanced-coverage.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/app.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/cert-gate-smoke.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/escalations.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/full-coverage.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/regression.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      }
+    ],
+    "suites": {
+      "backend": 109,
+      "frontend": 42,
+      "mcp": 3,
+      "e2e": 6
+    }
+  },
+  "selection": {
+    "mode": "observation",
+    "fallback": true,
+    "docsOnly": false,
+    "selected": [
+      {
+        "id": "backend/test/adversarialCertification.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/aiClientTimeout.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.agentic.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.auth.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.authMembers.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.calibration.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.calibrationE2E.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.escalation.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.gateIdentity.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.ingest.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.integrationReadiness.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.postVerdictEffects.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.publicCert.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.releases.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.requestValidation.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/api.signalDefinitions.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/apiErrorContractUsage.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/auditChainDag.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/authzIsolation.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/bypassMerge.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/calibrationSuggestions.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/certSignerKeyVersion.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/certificationSnapshotRetry.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/certifiedGateSnapshot.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/collectionSweep.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/collectionSweepClaims.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/emailHttp.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/escalationSlaSweep.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/evidenceIndependence.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/evidenceQuality.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/gateActionTransitions.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/gateAudit.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/gateBlockers.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/gateContext.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/gateEnforcement.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/githubReleaseClassification.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/historicalBugs.property.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/integrationPullStatus.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/invariants.formal.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/lifecycleTransitions.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/loopReadiness.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/minorStateDefects.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/observability.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/outboundEffectLegacyObservation.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/outboundEffectOutbox.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/outboundEffectOverride.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/outboundEffectReadiness.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/outboundEffectShadowWorker.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/outboundEffectSweep.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/outboundHttp.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/outboxDeliveryGuarantees.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p0Fixes.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p1TransactionFixes.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p3FailureSeams.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p4Consistency.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p5Polish.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p7Backend.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p8AuditCleanup.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/prodIngestLock.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/productionOutcomeIntegrity.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/provenance.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/rateLimit.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/recommendationEngine.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseBrief.integration.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseBrief.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseCallback.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseGateFailedSignals.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseIdentity.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseIdentityCanonical.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/remediationDebt.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/requestValidation.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/resolveGateEvidence.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/riskAdaptiveSignals.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/routeAuthAudit.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/routeHumanSessionGaps.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/runMigrations.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/safeJson.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/secureConfig.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/securityContractMappers.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/signalIngestIdempotency.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/signalIngestUnified.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/signalReliability.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/signalSourcesPanel.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/sseCrossReplica.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/startupMode.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/stateMachineTransitions.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/sweepGuarantees.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/thresholdScope.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/trustHardening.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.apiError.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.auditExport.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.auditIntegrityCheck.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.authLogin.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.certSignerEd25519.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.csrf.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.falseCertificationRate.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.independentVerify.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.intelligence.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.pgSsl.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.releaseRevoke.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.verdict.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/unit.webhooks.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/vcsFindings.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/vcsMonitorFailure.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/vcsMonitorSweepClaims.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/vcsMonitoringRepair.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/vcsWriteback.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/verdictMath.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/worker.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/app/main/appMainLogic.roles.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/app/main/appMainLogic.verdict.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/auth/session.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/components/release/dashboard/releaseDashboardUtils.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/apiBase.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/apiClient.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/apiErrorCopy.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/auditIntegrityDisplay.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/loopReadinessUi.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/projectEnv.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/publicCertLinks.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/recommendedPack.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseAlignmentMeta.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseBriefApi.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseDetailRefresh.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseFocusQuery.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseSourceLanes.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseStatus.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/serverVerdict.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/severityThresholds.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/signalProvenance.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/simulatorMandatorySignals.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/simulatorSignalDefinitions.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/thresholdBounds.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/thresholdLocalState.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/trendChart.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/trustSurface.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/verdictColors.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/verdiktMcp.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/workspacePrefs.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/workspaceResourceCache.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/workspaceSetupChecklist.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/workspaceSignalUi.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/intelligence/alignmentTableCopy.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/intelligence/panelLoad.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/onboarding/onboardingUtils.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsSaveTransforms.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsWorkspaceModel.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/queries/invalidateWorkspace.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/queries/useReleaseDetailQuery.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/queries/useReleaseSummaryQueries.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/queries/workspaceKeys.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "mcp/src/client.test.js",
+        "suite": "mcp",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "mcp/src/gateFormat.test.js",
+        "suite": "mcp",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "mcp/src/session.test.js",
+        "suite": "mcp",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/advanced-coverage.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/app.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/cert-gate-smoke.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/escalations.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/full-coverage.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/regression.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      }
+    ],
+    "excluded": [],
+    "unmapped": [
+      "backend/scripts/verify-audit-integrity.js",
+      "backend/src/lib/auditForkBaseline.js",
+      "frontend/src/lib/auditIntegrityDisplay.js",
+      "scripts/verdikt-verify.js"
+    ],
+    "uncertain": [
+      "backend/test/auditChainDag.test.js stayed selected because coverage was not collected.",
+      "frontend/src/lib/auditIntegrityDisplay.test.js stayed selected because coverage was not collected.",
+      "frontend/e2e/advanced-coverage.spec.js stayed selected because coverage was not collected."
+    ],
+    "fallbackReasons": [
+      "backend/scripts/verify-audit-integrity.js is outside the mapped source and test set.",
+      "backend/src/lib/auditForkBaseline.js is new, so no base coverage exists for it.",
+      "frontend/src/lib/auditIntegrityDisplay.js is new, so no base coverage exists for it.",
+      "scripts/verdikt-verify.js is outside the mapped source and test set."
+    ],
+    "changed": [
+      "backend/scripts/verify-audit-integrity.js",
+      "backend/src/jobs/auditIntegrityCheck.js",
+      "backend/src/lib/auditForkBaseline.js",
+      "backend/src/services/auditExport.js",
+      "backend/src/services/auditIntegrity.js",
+      "backend/test/auditChainDag.test.js",
+      "docs/ARCHITECTURE_INVARIANTS.md",
+      "docs/PITR_AUDIT_INTEGRITY_DRILL.md",
+      "frontend/src/components/app/views/AuditView.jsx",
+      "frontend/src/lib/auditIntegrityDisplay.js",
+      "frontend/src/lib/auditIntegrityDisplay.test.js",
+      "frontend/src/pages/settings/workspace/GovernancePanel.jsx",
+      "scripts/verdikt-verify.js",
+      "shared/auditChain.cjs",
+      "shared/auditChain.mjs",
+      "shared/independentVerify.cjs",
+      "shared/independentVerify.mjs"
+    ],
+    "dependents": [
+      "backend/src/jobs/auditIntegrityCheck.js",
+      "backend/src/jobs/bootstrap.js",
+      "backend/src/jobs/certificationSnapshotRetrySweep.js",
+      "backend/src/jobs/collectionSweep.js",
+      "backend/src/jobs/escalationSlaSweep.js",
+      "backend/src/jobs/outboundEffectSweep.js",
+      "backend/src/jobs/vcsMonitorSweep.js",
+      "backend/src/middleware/auth.js",
+      "backend/src/routes/auth.js",
+      "backend/src/routes/deps.js",
+      "backend/src/routes/health.js",
+      "backend/src/routes/index.js",
+      "backend/src/routes/publicCert.js",
+      "backend/src/routes/releases/_shared.js",
+      "backend/src/routes/releases/core.js",
+      "backend/src/routes/releases/index.js",
+      "backend/src/routes/releases/intelligence.js",
+      "backend/src/routes/releases/override.js",
+      "backend/src/routes/releases/production.js",
+      "backend/src/routes/releases/revoke.js",
+      "backend/src/routes/releases/signals.js",
+      "backend/src/routes/releases/sse.js",
+      "backend/src/routes/webhooks.js",
+      "backend/src/routes/workspaces/agentSessions.js",
+      "backend/src/routes/workspaces/apiKeys.js",
+      "backend/src/routes/workspaces/escalations.js",
+      "backend/src/routes/workspaces/gate.js",
+      "backend/src/routes/workspaces/github.js",
+      "backend/src/routes/workspaces/index.js",
+      "backend/src/routes/workspaces/integrations.js",
+      "backend/src/routes/workspaces/intelligence.js",
+      "backend/src/routes/workspaces/members.js",
+      "backend/src/routes/workspaces/outboundEffects.js",
+      "backend/src/routes/workspaces/policies.js",
+      "backend/src/routes/workspaces/signalDefinitions.js",
+      "backend/src/routes/workspaces/thresholds.js",
+      "backend/src/routes/workspaces/workspaceReleases.js",
+      "backend/src/server.js",
+      "backend/src/services/audit.js",
+      "backend/src/services/calibrationAutoApply.js",
+      "backend/src/services/certificationSnapshotRetry.js",
+      "backend/src/services/collectionDeadline.js",
+      "backend/src/services/domain.js",
+      "backend/src/services/escalationResolution.js",
+      "backend/src/services/escalations.js",
+      "backend/src/services/gateAudit.js",
+      "backend/src/services/gateCalibrationContext.js",
+      "backend/src/services/gateContext.js",
+      "backend/src/services/governanceStats.js",
+      "backend/src/services/integrationReadiness.js",
+      "backend/src/services/labelTriggerIntegrationPull.js",
+      "backend/src/services/outboundEffectPrimaryWorker.js",
+      "backend/src/services/outboundEffectShadowWorker.js",
+      "backend/src/services/postVerdictEffects.js",
+      "backend/src/services/productionFeedback.js",
+      "backend/src/services/productionOutcomeRecalculation.js",
+      "backend/src/services/publicCertRecord.js",
+      "backend/src/services/releaseBrief.js",
+      "backend/src/services/releaseDetail.js",
+      "backend/src/services/releaseEnvironment.js",
+      "backend/src/services/releaseGate.js",
+      "backend/src/services/releaseIdentity.js",
+      "backend/src/services/releaseOverride.js",
+      "backend/src/services/releaseRevoke.js",
+      "backend/src/services/signalIngest.js",
+      "backend/src/services/signalIngestFromSources.js",
+      "backend/src/services/signalIngestIdempotency.js",
+      "backend/src/services/signalIntegrations.js",
+      "backend/src/services/signalSourceCleanup.js",
+      "backend/src/services/signalSourcesPanel.js",
+      "backend/src/services/thresholdSuggestionApply.js",
+      "backend/src/services/vcsMonitor.js",
+      "backend/src/services/vcsMonitoringRepair.js",
+      "backend/src/services/vcsWriteback.js",
+      "backend/src/services/verdictEngine.js",
+      "backend/src/services/workspaceMembers.js",
+      "backend/src/worker.js",
+      "frontend/src/App.jsx",
+      "frontend/src/AppMain.jsx",
+      "frontend/src/components/app/views/AuditView.jsx",
+      "frontend/src/lib/auditIntegrityDisplay.test.js",
+      "frontend/src/main.jsx",
+      "frontend/src/pages/SettingsPage.jsx",
+      "frontend/src/pages/settings/SettingsWorkspace.jsx",
+      "frontend/src/pages/settings/workspace/GovernancePanel.jsx",
+      "shared/independentVerify.cjs",
+      "shared/independentVerify.mjs"
+    ],
+    "impact": [
+      {
+        "file": "backend/src/jobs/auditIntegrityCheck.js",
+        "kind": "executed-lines",
+        "lines": [
+          3,
+          4,
+          7,
+          8,
+          11,
+          12,
+          15,
+          19,
+          24,
+          25,
+          26,
+          30,
+          32,
+          33,
+          34,
+          37,
+          41,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          61,
+          64,
+          66,
+          67,
+          93,
+          94
+        ],
+        "executed": [
+          "backend/test/unit.auditIntegrityCheck.test.js"
+        ],
+        "loaded": [
+          "backend/test/outboundEffectSweep.test.js",
+          "backend/test/unit.auditIntegrityCheck.test.js",
+          "backend/test/worker.test.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/cert-gate-smoke.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/src/services/auditExport.js",
+        "kind": "executed-lines",
+        "lines": [
+          8,
+          116,
+          117,
+          121
+        ],
+        "executed": [
+          "backend/test/historicalBugs.property.test.js"
+        ],
+        "loaded": [
+          "backend/test/adversarialCertification.test.js",
+          "backend/test/api.agentic.test.js",
+          "backend/test/api.auth.test.js",
+          "backend/test/api.authMembers.test.js",
+          "backend/test/api.calibration.test.js",
+          "backend/test/api.calibrationE2E.test.js",
+          "backend/test/api.escalation.test.js",
+          "backend/test/api.gateIdentity.test.js",
+          "backend/test/api.ingest.test.js",
+          "backend/test/api.integrationReadiness.test.js",
+          "backend/test/api.postVerdictEffects.test.js",
+          "backend/test/api.publicCert.test.js",
+          "backend/test/api.releases.test.js",
+          "backend/test/api.requestValidation.test.js",
+          "backend/test/api.signalDefinitions.test.js",
+          "backend/test/authzIsolation.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/certifiedGateSnapshot.test.js",
+          "backend/test/evidenceIndependence.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/historicalBugs.property.test.js",
+          "backend/test/lifecycleTransitions.test.js",
+          "backend/test/minorStateDefects.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/productionOutcomeIntegrity.test.js",
+          "backend/test/provenance.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/releaseIdentityCanonical.test.js",
+          "backend/test/remediationDebt.test.js",
+          "backend/test/riskAdaptiveSignals.test.js",
+          "backend/test/routeHumanSessionGaps.test.js",
+          "backend/test/securityContractMappers.test.js",
+          "backend/test/unit.auditExport.test.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/cert-gate-smoke.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/src/services/auditIntegrity.js",
+        "kind": "executed-lines",
+        "lines": [
+          5,
+          10,
+          11,
+          12,
+          54,
+          55,
+          57,
+          58,
+          59,
+          61,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          112,
+          113,
+          115,
+          116,
+          117,
+          122,
+          127,
+          128,
+          129,
+          131
+        ],
+        "executed": [
+          "backend/test/gateAudit.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/productionOutcomeIntegrity.test.js",
+          "backend/test/trustHardening.test.js",
+          "frontend/e2e/full-coverage.spec.js"
+        ],
+        "loaded": [
+          "backend/test/adversarialCertification.test.js",
+          "backend/test/api.agentic.test.js",
+          "backend/test/api.auth.test.js",
+          "backend/test/api.authMembers.test.js",
+          "backend/test/api.calibration.test.js",
+          "backend/test/api.calibrationE2E.test.js",
+          "backend/test/api.escalation.test.js",
+          "backend/test/api.gateIdentity.test.js",
+          "backend/test/api.ingest.test.js",
+          "backend/test/api.integrationReadiness.test.js",
+          "backend/test/api.postVerdictEffects.test.js",
+          "backend/test/api.publicCert.test.js",
+          "backend/test/api.releases.test.js",
+          "backend/test/api.requestValidation.test.js",
+          "backend/test/api.signalDefinitions.test.js",
+          "backend/test/authzIsolation.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/certificationSnapshotRetry.test.js",
+          "backend/test/certifiedGateSnapshot.test.js",
+          "backend/test/collectionSweep.test.js",
+          "backend/test/escalationSlaSweep.test.js",
+          "backend/test/evidenceIndependence.test.js",
+          "backend/test/gateActionTransitions.test.js",
+          "backend/test/gateAudit.test.js",
+          "backend/test/gateContext.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/historicalBugs.property.test.js",
+          "backend/test/invariants.formal.test.js",
+          "backend/test/lifecycleTransitions.test.js",
+          "backend/test/minorStateDefects.test.js",
+          "backend/test/outboundEffectLegacyObservation.test.js",
+          "backend/test/outboundEffectOutbox.test.js",
+          "backend/test/outboundEffectOverride.test.js",
+          "backend/test/outboundEffectReadiness.test.js",
+          "backend/test/outboundEffectShadowWorker.test.js",
+          "backend/test/outboundEffectSweep.test.js",
+          "backend/test/outboxDeliveryGuarantees.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/p1TransactionFixes.test.js",
+          "backend/test/p7Backend.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/productionOutcomeIntegrity.test.js",
+          "backend/test/provenance.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/releaseBrief.test.js",
+          "backend/test/releaseGateFailedSignals.test.js",
+          "backend/test/releaseIdentity.test.js",
+          "backend/test/releaseIdentityCanonical.test.js",
+          "backend/test/remediationDebt.test.js",
+          "backend/test/resolveGateEvidence.test.js",
+          "backend/test/riskAdaptiveSignals.test.js",
+          "backend/test/routeHumanSessionGaps.test.js",
+          "backend/test/securityContractMappers.test.js",
+          "backend/test/signalIngestIdempotency.test.js",
+          "backend/test/signalIngestUnified.test.js",
+          "backend/test/signalSourcesPanel.test.js",
+          "backend/test/stateMachineTransitions.test.js",
+          "backend/test/sweepGuarantees.test.js",
+          "backend/test/trustHardening.test.js",
+          "backend/test/unit.auditIntegrityCheck.test.js",
+          "backend/test/unit.intelligence.test.js",
+          "backend/test/unit.releaseRevoke.test.js",
+          "backend/test/unit.verdict.test.js",
+          "backend/test/unit.webhooks.test.js",
+          "backend/test/vcsMonitorFailure.test.js",
+          "backend/test/vcsMonitorSweepClaims.test.js",
+          "backend/test/vcsMonitoringRepair.test.js",
+          "backend/test/vcsWriteback.test.js",
+          "backend/test/verdictMath.test.js",
+          "backend/test/worker.test.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/cert-gate-smoke.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/test/auditChainDag.test.js",
+        "kind": "test",
+        "lines": []
+      },
+      {
+        "file": "frontend/src/components/app/views/AuditView.jsx",
+        "kind": "executed-lines",
+        "lines": [
+          3,
+          4,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          42,
+          43,
+          46,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "executed": [
+          "frontend/e2e/full-coverage.spec.js"
+        ],
+        "loaded": [
+          "frontend/e2e/cert-gate-smoke.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "frontend/src/lib/auditIntegrityDisplay.test.js",
+        "kind": "test",
+        "lines": []
+      },
+      {
+        "file": "frontend/src/pages/settings/workspace/GovernancePanel.jsx",
+        "kind": "executed-lines",
+        "lines": [
+          3,
+          4,
+          338,
+          339,
+          340,
+          341,
+          342,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          361,
+          362,
+          365,
+          369,
+          370,
+          371,
+          372,
+          373,
+          374,
+          375,
+          376,
+          377,
+          378,
+          379,
+          380,
+          381,
+          382,
+          383,
+          384,
+          385,
+          386,
+          387,
+          388,
+          390,
+          391,
+          392,
+          393,
+          394
+        ],
+        "executed": [
+          "frontend/e2e/full-coverage.spec.js"
+        ],
+        "loaded": [
+          "frontend/e2e/full-coverage.spec.js"
+        ]
+      },
+      {
+        "file": "shared/auditChain.cjs",
+        "kind": "executed-lines",
+        "lines": [
+          4,
+          5,
+          6,
+          11,
+          12,
+          29,
+          30,
+          44,
+          50,
+          51,
+          54,
+          55,
+          58,
+          59,
+          62,
+          64,
+          66,
+          68,
+          69,
+          70,
+          73,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          84,
+          86,
+          88,
+          89,
+          91,
+          92,
+          96,
+          97,
+          98,
+          109,
+          116,
+          117,
+          118,
+          119
+        ],
+        "executed": [
+          "backend/test/historicalBugs.property.test.js",
+          "backend/test/unit.independentVerify.test.js"
+        ],
+        "loaded": [
+          "backend/test/adversarialCertification.test.js",
+          "backend/test/api.agentic.test.js",
+          "backend/test/api.auth.test.js",
+          "backend/test/api.authMembers.test.js",
+          "backend/test/api.calibration.test.js",
+          "backend/test/api.calibrationE2E.test.js",
+          "backend/test/api.escalation.test.js",
+          "backend/test/api.gateIdentity.test.js",
+          "backend/test/api.ingest.test.js",
+          "backend/test/api.integrationReadiness.test.js",
+          "backend/test/api.postVerdictEffects.test.js",
+          "backend/test/api.publicCert.test.js",
+          "backend/test/api.releases.test.js",
+          "backend/test/api.requestValidation.test.js",
+          "backend/test/api.signalDefinitions.test.js",
+          "backend/test/authzIsolation.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/certSignerKeyVersion.test.js",
+          "backend/test/certificationSnapshotRetry.test.js",
+          "backend/test/certifiedGateSnapshot.test.js",
+          "backend/test/collectionSweep.test.js",
+          "backend/test/escalationSlaSweep.test.js",
+          "backend/test/evidenceIndependence.test.js",
+          "backend/test/gateActionTransitions.test.js",
+          "backend/test/gateAudit.test.js",
+          "backend/test/gateContext.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/historicalBugs.property.test.js",
+          "backend/test/invariants.formal.test.js",
+          "backend/test/lifecycleTransitions.test.js",
+          "backend/test/minorStateDefects.test.js",
+          "backend/test/outboundEffectLegacyObservation.test.js",
+          "backend/test/outboundEffectOutbox.test.js",
+          "backend/test/outboundEffectOverride.test.js",
+          "backend/test/outboundEffectReadiness.test.js",
+          "backend/test/outboundEffectShadowWorker.test.js",
+          "backend/test/outboundEffectSweep.test.js",
+          "backend/test/outboxDeliveryGuarantees.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/p1TransactionFixes.test.js",
+          "backend/test/p4Consistency.test.js",
+          "backend/test/p7Backend.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/productionOutcomeIntegrity.test.js",
+          "backend/test/provenance.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/releaseBrief.test.js",
+          "backend/test/releaseGateFailedSignals.test.js",
+          "backend/test/releaseIdentity.test.js",
+          "backend/test/releaseIdentityCanonical.test.js",
+          "backend/test/remediationDebt.test.js",
+          "backend/test/resolveGateEvidence.test.js",
+          "backend/test/riskAdaptiveSignals.test.js",
+          "backend/test/routeHumanSessionGaps.test.js",
+          "backend/test/securityContractMappers.test.js",
+          "backend/test/signalIngestIdempotency.test.js",
+          "backend/test/signalIngestUnified.test.js",
+          "backend/test/signalSourcesPanel.test.js",
+          "backend/test/stateMachineTransitions.test.js",
+          "backend/test/sweepGuarantees.test.js",
+          "backend/test/trustHardening.test.js",
+          "backend/test/unit.auditExport.test.js",
+          "backend/test/unit.auditIntegrityCheck.test.js",
+          "backend/test/unit.certSignerEd25519.test.js",
+          "backend/test/unit.independentVerify.test.js",
+          "backend/test/unit.intelligence.test.js",
+          "backend/test/unit.releaseRevoke.test.js",
+          "backend/test/unit.verdict.test.js",
+          "backend/test/unit.webhooks.test.js",
+          "backend/test/vcsMonitorFailure.test.js",
+          "backend/test/vcsMonitorSweepClaims.test.js",
+          "backend/test/vcsMonitoringRepair.test.js",
+          "backend/test/vcsWriteback.test.js",
+          "backend/test/verdictMath.test.js",
+          "backend/test/worker.test.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/cert-gate-smoke.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "shared/auditChain.mjs",
+        "kind": "executed-lines",
+        "lines": [
+          2,
+          8,
+          9,
+          26,
+          27,
+          41,
+          47,
+          48,
+          51,
+          52,
+          55,
+          56,
+          59,
+          61,
+          63,
+          65,
+          66,
+          67,
+          70,
+          73,
+          74,
+          77,
+          78,
+          79,
+          81,
+          83,
+          85,
+          86,
+          88,
+          89,
+          93,
+          94,
+          95,
+          106
+        ],
+        "executed": [
+          "backend/test/historicalBugs.property.test.js"
+        ],
+        "loaded": [
+          "backend/test/historicalBugs.property.test.js",
+          "backend/test/p4Consistency.test.js"
+        ]
+      },
+      {
+        "file": "shared/independentVerify.cjs",
+        "kind": "executed-lines",
+        "lines": [
+          198
+        ],
+        "executed": [
+          "backend/test/historicalBugs.property.test.js",
+          "backend/test/unit.independentVerify.test.js"
+        ],
+        "loaded": [
+          "backend/test/adversarialCertification.test.js",
+          "backend/test/api.agentic.test.js",
+          "backend/test/api.auth.test.js",
+          "backend/test/api.authMembers.test.js",
+          "backend/test/api.calibration.test.js",
+          "backend/test/api.calibrationE2E.test.js",
+          "backend/test/api.escalation.test.js",
+          "backend/test/api.gateIdentity.test.js",
+          "backend/test/api.ingest.test.js",
+          "backend/test/api.integrationReadiness.test.js",
+          "backend/test/api.postVerdictEffects.test.js",
+          "backend/test/api.publicCert.test.js",
+          "backend/test/api.releases.test.js",
+          "backend/test/api.requestValidation.test.js",
+          "backend/test/api.signalDefinitions.test.js",
+          "backend/test/authzIsolation.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/certSignerKeyVersion.test.js",
+          "backend/test/certifiedGateSnapshot.test.js",
+          "backend/test/collectionSweep.test.js",
+          "backend/test/escalationSlaSweep.test.js",
+          "backend/test/evidenceIndependence.test.js",
+          "backend/test/gateActionTransitions.test.js",
+          "backend/test/gateAudit.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/historicalBugs.property.test.js",
+          "backend/test/invariants.formal.test.js",
+          "backend/test/lifecycleTransitions.test.js",
+          "backend/test/minorStateDefects.test.js",
+          "backend/test/outboundEffectOutbox.test.js",
+          "backend/test/outboundEffectOverride.test.js",
+          "backend/test/outboundEffectReadiness.test.js",
+          "backend/test/outboundEffectSweep.test.js",
+          "backend/test/outboxDeliveryGuarantees.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/p1TransactionFixes.test.js",
+          "backend/test/p4Consistency.test.js",
+          "backend/test/p7Backend.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/productionOutcomeIntegrity.test.js",
+          "backend/test/provenance.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/releaseBrief.test.js",
+          "backend/test/releaseGateFailedSignals.test.js",
+          "backend/test/releaseIdentityCanonical.test.js",
+          "backend/test/remediationDebt.test.js",
+          "backend/test/resolveGateEvidence.test.js",
+          "backend/test/riskAdaptiveSignals.test.js",
+          "backend/test/routeHumanSessionGaps.test.js",
+          "backend/test/securityContractMappers.test.js",
+          "backend/test/signalIngestUnified.test.js",
+          "backend/test/signalSourcesPanel.test.js",
+          "backend/test/stateMachineTransitions.test.js",
+          "backend/test/sweepGuarantees.test.js",
+          "backend/test/unit.auditExport.test.js",
+          "backend/test/unit.certSignerEd25519.test.js",
+          "backend/test/unit.independentVerify.test.js",
+          "backend/test/unit.intelligence.test.js",
+          "backend/test/unit.verdict.test.js",
+          "backend/test/unit.webhooks.test.js",
+          "backend/test/verdictMath.test.js",
+          "backend/test/worker.test.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/cert-gate-smoke.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "shared/independentVerify.mjs",
+        "kind": "executed-lines",
+        "lines": [
+          201
+        ],
+        "executed": [
+          "backend/test/historicalBugs.property.test.js"
+        ],
+        "loaded": [
+          "backend/test/historicalBugs.property.test.js",
+          "backend/test/p4Consistency.test.js"
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "full": {
+      "status": "failed",
+      "durationMs": 153075,
+      "failures": [
+        "frontend/e2e/advanced-coverage.spec.js"
+      ]
+    },
+    "selected": {
+      "status": "failed",
+      "durationMs": 153075,
+      "failures": [
+        "frontend/e2e/advanced-coverage.spec.js"
+      ]
+    },
+    "missed": []
+  }
+}

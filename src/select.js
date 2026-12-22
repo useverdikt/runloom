@@ -1,5 +1,5 @@
 import { changedBaseLines } from "./git.js";
-import { isDocumentation, isProductionSource } from "./discover.js";
+import { isDocumentation, isProductionSource, isTestFile } from "./discover.js";
 
 export function selectTests({ repo, base, head, discovery, coverage, dependents }) {
   const changed = arguments[0].changed || [];
@@ -30,7 +30,7 @@ export function selectTests({ repo, base, head, discovery, coverage, dependents 
   const impact = [];
   for (const file of changed) {
     if (isDocumentation(file)) continue;
-    if (discovery.tests.some((test) => test.id === file)) {
+    if (discovery.tests.some((test) => test.id === file) || isTestFile(file)) {
       impact.push({ file, kind: "test", lines: [] });
       continue;
     }
@@ -80,7 +80,7 @@ export function selectTests({ repo, base, head, discovery, coverage, dependents 
   const excluded = [];
   for (const test of discovery.tests) {
     const coverageRecord = coverage.tests?.[test.id];
-    if (coverageRecord?.status === "failed" && !fallback) {
+    if ((!coverageRecord || coverageRecord.status !== "collected") && !fallback) {
       selectedIds.add(test.id);
     }
     if (selectedIds.has(test.id)) {
@@ -89,7 +89,7 @@ export function selectTests({ repo, base, head, discovery, coverage, dependents 
         suite: test.suite,
         reason: fallback
           ? "Included because selection fell back to the full suite."
-          : coverageRecord?.status === "failed"
+          : !coverageRecord || coverageRecord.status !== "collected"
             ? "Included because coverage collection failed for this test."
             : reasonFor(test.id, impact),
       });
@@ -102,18 +102,10 @@ export function selectTests({ repo, base, head, discovery, coverage, dependents 
     }
   }
 
-  if (discovery.tests.some((test) => test.suite === "e2e")) {
-    uncertain.push("Playwright tests are not coverage-mapped in milestone one, so none of them are excluded.");
-    for (const test of discovery.tests.filter((item) => item.suite === "e2e")) {
-      if (selectedIds.has(test.id)) continue;
-      selectedIds.add(test.id);
-      selected.push({
-        id: test.id,
-        suite: test.suite,
-        reason: "Included because end-to-end coverage is unavailable.",
-      });
-      const excludedIndex = excluded.findIndex((item) => item.id === test.id);
-      if (excludedIndex >= 0) excluded.splice(excludedIndex, 1);
+  for (const test of discovery.tests) {
+    const coverageRecord = coverage.tests?.[test.id];
+    if (!coverageRecord || coverageRecord.status !== "collected") {
+      uncertain.push(`${test.id} stayed selected because coverage was not collected.`);
     }
   }
 

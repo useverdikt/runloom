@@ -832,37 +832,37 @@
         "id": "frontend/e2e/advanced-coverage.spec.js",
         "suite": "e2e",
         "framework": "playwright",
-        "mapped": false
+        "mapped": true
       },
       {
         "id": "frontend/e2e/app.spec.js",
         "suite": "e2e",
         "framework": "playwright",
-        "mapped": false
+        "mapped": true
       },
       {
         "id": "frontend/e2e/cert-gate-smoke.spec.js",
         "suite": "e2e",
         "framework": "playwright",
-        "mapped": false
+        "mapped": true
       },
       {
         "id": "frontend/e2e/escalations.spec.js",
         "suite": "e2e",
         "framework": "playwright",
-        "mapped": false
+        "mapped": true
       },
       {
         "id": "frontend/e2e/full-coverage.spec.js",
         "suite": "e2e",
         "framework": "playwright",
-        "mapped": false
+        "mapped": true
       },
       {
         "id": "frontend/e2e/regression.spec.js",
         "suite": "e2e",
         "framework": "playwright",
-        "mapped": false
+        "mapped": true
       }
     ],
     "suites": {
@@ -895,32 +895,32 @@
       {
         "id": "frontend/e2e/advanced-coverage.spec.js",
         "suite": "e2e",
-        "reason": "Included because end-to-end coverage is unavailable."
+        "reason": "executed changed lines in backend/src/services/outboundEffectShadowWorker.js"
       },
       {
         "id": "frontend/e2e/app.spec.js",
         "suite": "e2e",
-        "reason": "Included because end-to-end coverage is unavailable."
+        "reason": "executed changed lines in backend/src/services/outboundEffectShadowWorker.js"
       },
       {
         "id": "frontend/e2e/cert-gate-smoke.spec.js",
         "suite": "e2e",
-        "reason": "Included because end-to-end coverage is unavailable."
+        "reason": "executed changed lines in backend/src/services/outboundEffectShadowWorker.js"
       },
       {
         "id": "frontend/e2e/escalations.spec.js",
         "suite": "e2e",
-        "reason": "Included because end-to-end coverage is unavailable."
+        "reason": "executed changed lines in backend/src/services/outboundEffectShadowWorker.js"
       },
       {
         "id": "frontend/e2e/full-coverage.spec.js",
         "suite": "e2e",
-        "reason": "Included because end-to-end coverage is unavailable."
+        "reason": "executed changed lines in backend/src/services/outboundEffectShadowWorker.js"
       },
       {
         "id": "frontend/e2e/regression.spec.js",
         "suite": "e2e",
-        "reason": "Included because end-to-end coverage is unavailable."
+        "reason": "executed changed lines in backend/src/services/outboundEffectShadowWorker.js"
       }
     ],
     "excluded": [
@@ -1591,9 +1591,7 @@
       }
     ],
     "unmapped": [],
-    "uncertain": [
-      "Playwright tests are not coverage-mapped in milestone one, so none of them are excluded."
-    ],
+    "uncertain": [],
     "fallbackReasons": [],
     "changed": [
       "backend/src/services/outboundEffectShadowWorker.js",
@@ -1618,13 +1616,25 @@
         "executed": [
           "backend/test/outboundEffectLegacyObservation.test.js",
           "backend/test/outboundEffectShadowWorker.test.js",
-          "backend/test/worker.test.js"
+          "backend/test/worker.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/cert-gate-smoke.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
         ],
         "loaded": [
           "backend/test/outboundEffectLegacyObservation.test.js",
           "backend/test/outboundEffectShadowWorker.test.js",
           "backend/test/outboundEffectSweep.test.js",
-          "backend/test/worker.test.js"
+          "backend/test/worker.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/cert-gate-smoke.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
         ]
       },
       {
@@ -1633,5 +1643,18 @@
         "lines": []
       }
     ]
+  },
+  "comparison": {
+    "full": {
+      "status": "passed",
+      "durationMs": 574884,
+      "failures": []
+    },
+    "selected": {
+      "status": "passed",
+      "durationMs": 61829,
+      "failures": []
+    },
+    "missed": []
   }
 }

@@ -47,7 +47,7 @@ export function renderReport(report) {
     lines.push(`Missed failures: ${report.comparison.missed.length}`);
     for (const miss of report.comparison.missed) lines.push(`- ${miss}`);
     lines.push("");
-    lines.push(`Comparison covers mapped node:test and Vitest files. Playwright was not executed.`);
+    lines.push(`Comparison covers mapped node:test, Vitest, and Playwright files.`);
     lines.push(`Time saving is recorded only. It is not a pass or fail on this harness.`);
     lines.push("");
   }

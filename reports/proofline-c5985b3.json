@@ -1,0 +1,372 @@
+{
+  "repository": "/tmp/pf-c598",
+  "base": "e6c278d0b468038a1a0b1f3626dac01c8725c485",
+  "head": "c5985b3efab8e219ff4dd58c865397ddaadbbd88",
+  "discovery": {
+    "languages": [
+      "TypeScript"
+    ],
+    "frameworks": [
+      "vitest"
+    ],
+    "tests": [
+      {
+        "id": "test/e2e/breaking.test.ts",
+        "suite": "e2e",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/e2e/cli.test.ts",
+        "suite": "e2e",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/e2e/trust.test.ts",
+        "suite": "e2e",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/property/invariants.test.ts",
+        "suite": "property",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/unit/checks.test.ts",
+        "suite": "unit",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/unit/config.test.ts",
+        "suite": "unit",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/unit/featuremap.test.ts",
+        "suite": "unit",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/unit/gate.test.ts",
+        "suite": "unit",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/unit/git-parse.test.ts",
+        "suite": "unit",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/unit/misc.test.ts",
+        "suite": "unit",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/unit/review.test.ts",
+        "suite": "unit",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/unit/sensor-contract.test.ts",
+        "suite": "unit",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "test/unit/store-github.test.ts",
+        "suite": "unit",
+        "framework": "vitest",
+        "mapped": true
+      }
+    ],
+    "suites": {
+      "e2e": 3,
+      "property": 1,
+      "unit": 9
+    }
+  },
+  "selection": {
+    "mode": "observation",
+    "fallback": false,
+    "docsOnly": false,
+    "selected": [
+      {
+        "id": "test/e2e/breaking.test.ts",
+        "suite": "e2e",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; loaded src/store.ts, whose change is outside covered functions"
+      },
+      {
+        "id": "test/e2e/cli.test.ts",
+        "suite": "e2e",
+        "reason": "Included because coverage collection failed for this test."
+      },
+      {
+        "id": "test/e2e/trust.test.ts",
+        "suite": "e2e",
+        "reason": "Included because coverage collection failed for this test."
+      },
+      {
+        "id": "test/property/invariants.test.ts",
+        "suite": "property",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; executed changed lines in src/gate.ts; loaded src/store.ts, whose change is outside covered functions"
+      },
+      {
+        "id": "test/unit/checks.test.ts",
+        "suite": "unit",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; loaded src/store.ts, whose change is outside covered functions"
+      },
+      {
+        "id": "test/unit/config.test.ts",
+        "suite": "unit",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; loaded src/store.ts, whose change is outside covered functions"
+      },
+      {
+        "id": "test/unit/featuremap.test.ts",
+        "suite": "unit",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; loaded src/store.ts, whose change is outside covered functions"
+      },
+      {
+        "id": "test/unit/gate.test.ts",
+        "suite": "unit",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; executed changed lines in src/gate.ts; loaded src/store.ts, whose change is outside covered functions; the test file test/unit/gate.test.ts changed"
+      },
+      {
+        "id": "test/unit/git-parse.test.ts",
+        "suite": "unit",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; loaded src/store.ts, whose change is outside covered functions"
+      },
+      {
+        "id": "test/unit/misc.test.ts",
+        "suite": "unit",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; loaded src/store.ts, whose change is outside covered functions"
+      },
+      {
+        "id": "test/unit/review.test.ts",
+        "suite": "unit",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; loaded src/store.ts, whose change is outside covered functions"
+      },
+      {
+        "id": "test/unit/sensor-contract.test.ts",
+        "suite": "unit",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; loaded src/store.ts, whose change is outside covered functions"
+      },
+      {
+        "id": "test/unit/store-github.test.ts",
+        "suite": "unit",
+        "reason": "loaded src/cli.ts, whose change is outside covered functions; loaded src/evidence.ts, whose change is outside covered functions; loaded src/store.ts, whose change is outside covered functions"
+      }
+    ],
+    "excluded": [],
+    "unmapped": [],
+    "uncertain": [
+      "test/e2e/cli.test.ts stayed selected because coverage was not collected.",
+      "test/e2e/trust.test.ts stayed selected because coverage was not collected."
+    ],
+    "fallbackReasons": [],
+    "changed": [
+      "src/cli.ts",
+      "src/evidence.ts",
+      "src/gate.ts",
+      "src/store.ts",
+      "test/unit/gate.test.ts"
+    ],
+    "dependents": [],
+    "impact": [
+      {
+        "file": "src/cli.ts",
+        "kind": "load-time",
+        "lines": [
+          17,
+          20,
+          23,
+          24,
+          59,
+          60,
+          61,
+          62,
+          73,
+          76,
+          82,
+          127,
+          128,
+          158,
+          159,
+          175,
+          176,
+          183,
+          211,
+          280,
+          281,
+          390,
+          391,
+          398,
+          402,
+          403,
+          405,
+          562,
+          571,
+          572,
+          574,
+          583,
+          585,
+          595,
+          620,
+          621,
+          657,
+          658,
+          659,
+          660,
+          661,
+          692,
+          693,
+          706,
+          717,
+          718,
+          720,
+          721,
+          722,
+          723,
+          754,
+          755
+        ],
+        "executed": [],
+        "loaded": [
+          "test/e2e/breaking.test.ts",
+          "test/property/invariants.test.ts",
+          "test/unit/checks.test.ts",
+          "test/unit/config.test.ts",
+          "test/unit/featuremap.test.ts",
+          "test/unit/gate.test.ts",
+          "test/unit/git-parse.test.ts",
+          "test/unit/misc.test.ts",
+          "test/unit/review.test.ts",
+          "test/unit/sensor-contract.test.ts",
+          "test/unit/store-github.test.ts"
+        ]
+      },
+      {
+        "file": "src/evidence.ts",
+        "kind": "load-time",
+        "lines": [
+          73,
+          101,
+          102,
+          145
+        ],
+        "executed": [],
+        "loaded": [
+          "test/e2e/breaking.test.ts",
+          "test/property/invariants.test.ts",
+          "test/unit/checks.test.ts",
+          "test/unit/config.test.ts",
+          "test/unit/featuremap.test.ts",
+          "test/unit/gate.test.ts",
+          "test/unit/git-parse.test.ts",
+          "test/unit/misc.test.ts",
+          "test/unit/review.test.ts",
+          "test/unit/sensor-contract.test.ts",
+          "test/unit/store-github.test.ts"
+        ]
+      },
+      {
+        "file": "src/gate.ts",
+        "kind": "executed-lines",
+        "lines": [
+          1,
+          2,
+          4,
+          79,
+          80,
+          89,
+          90,
+          97,
+          98,
+          99,
+          100,
+          112,
+          113,
+          199,
+          200,
+          240,
+          241,
+          251,
+          252,
+          339,
+          340
+        ],
+        "executed": [
+          "test/property/invariants.test.ts",
+          "test/unit/gate.test.ts"
+        ],
+        "loaded": [
+          "test/e2e/breaking.test.ts",
+          "test/property/invariants.test.ts",
+          "test/unit/checks.test.ts",
+          "test/unit/config.test.ts",
+          "test/unit/featuremap.test.ts",
+          "test/unit/gate.test.ts",
+          "test/unit/git-parse.test.ts",
+          "test/unit/misc.test.ts",
+          "test/unit/review.test.ts",
+          "test/unit/sensor-contract.test.ts",
+          "test/unit/store-github.test.ts"
+        ]
+      },
+      {
+        "file": "src/store.ts",
+        "kind": "load-time",
+        "lines": [
+          5,
+          44,
+          45
+        ],
+        "executed": [],
+        "loaded": [
+          "test/e2e/breaking.test.ts",
+          "test/property/invariants.test.ts",
+          "test/unit/checks.test.ts",
+          "test/unit/config.test.ts",
+          "test/unit/featuremap.test.ts",
+          "test/unit/gate.test.ts",
+          "test/unit/git-parse.test.ts",
+          "test/unit/misc.test.ts",
+          "test/unit/review.test.ts",
+          "test/unit/sensor-contract.test.ts",
+          "test/unit/store-github.test.ts"
+        ]
+      },
+      {
+        "file": "test/unit/gate.test.ts",
+        "kind": "test",
+        "lines": []
+      }
+    ]
+  },
+  "comparison": {
+    "full": {
+      "status": "failed",
+      "durationMs": 63665,
+      "failures": [
+        "test/e2e/cli.test.ts"
+      ]
+    },
+    "selected": {
+      "status": "failed",
+      "durationMs": 59388,
+      "failures": [
+        "test/e2e/cli.test.ts"
+      ]
+    },
+    "missed": []
+  }
+}
