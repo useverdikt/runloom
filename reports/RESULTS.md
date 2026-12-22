@@ -19,6 +19,8 @@ The change inserts three lines in `backend/src/services/outboundEffectShadowWork
 
 The selected tests were `outboundEffectLegacyObservation.test.js`, `outboundEffectShadowWorker.test.js`, and `worker.test.js`.
 
+This commit passed CI. A green comparison cannot show a missed failure, because the full suite found none.
+
 ## Fallback case
 
 Commit `f360d2f`, compared with `407bfa2`.
@@ -32,7 +34,25 @@ The change adds migrations, new source files, and a frontend panel with no colle
 
 Fallback reasons included unmapped migration files, new source files, and `ProductionHealthPanel.jsx` with no collected coverage.
 
+This commit also passed CI.
+
+## Historical failure replay
+
+Commit `ce916af`, compared with `349f4a0`. GitHub Actions CI run 561 failed on this commit in the backend job. The next commit, `ab3409e`, seeded certification snapshots in `bypassMerge.test.js` and CI passed.
+
+The failing change modifies `domain.js`, `releaseGate.js`, and `releaseIdentity.js`, and adds `certifiedGateSnapshot.test.js`. It does not modify `bypassMerge.test.js`.
+
+- Fallback: no
+- Selected: 9 backend test files and 5 Playwright files
+- Excluded: 63 mapped test files
+- Full mapped suite: failed, 205.2 seconds
+- Selected mapped suite: failed, 96.9 seconds
+- Failed test file: `backend/test/bypassMerge.test.js`
+- Missed failures: 0
+
+`bypassMerge.test.js` was selected because it executed the changed lines. The selected suite caught the same failure as the full mapped suite.
+
 ## Thresholds
 
-- Silent misses: none in these two comparisons.
+- Silent misses: none in these three comparisons.
 - Time saving: recorded only. It is not a pass or fail on this harness.

@@ -35,4 +35,4 @@ node src/cli.js observe --repo /path/to/Verdikt --base BASE --head HEAD --out ob
 
 Coverage is written to `observation/coverage.json` and reused unless `--refresh-coverage` is set. Collect coverage on the base revision. The report is observation only.
 
-Recorded harness results are in `reports/RESULTS.md`.
+Recorded harness results are in `reports/RESULTS.md`. Those results include a green subset, a full-suite fallback, and a historical backend failure that the selected tests still caught.
