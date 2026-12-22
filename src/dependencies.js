@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const IMPORT = /(?:require\(|from\s+|import\()["']([^"']+)["']/g;
+const SOURCE = /\.(js|jsx|cjs|mjs|ts|tsx)$/;
 
 export function buildDependencyGraph(repo) {
   const files = listSourceFiles(repo);
@@ -34,7 +35,7 @@ export function dependentsOf(graph, changed) {
 }
 
 function listSourceFiles(repo) {
-  const roots = ["backend/src", "frontend/src", "shared", "mcp/src"];
+  const roots = ["backend/src", "frontend/src", "shared", "mcp/src", "src"];
   const files = [];
   for (const root of roots) walk(path.join(repo, root), repo, files);
   return files;
@@ -43,9 +44,10 @@ function listSourceFiles(repo) {
 function walk(dir, repo, files) {
   if (!fs.existsSync(dir)) return;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full, repo, files);
-    else if (/\.(js|jsx|cjs|mjs)$/.test(entry.name)) {
+    else if (SOURCE.test(entry.name)) {
       files.push(path.relative(repo, full).split(path.sep).join("/"));
     }
   }
@@ -78,9 +80,12 @@ function existing(repo, candidate) {
     candidate,
     `${candidate}.js`,
     `${candidate}.jsx`,
+    `${candidate}.ts`,
+    `${candidate}.tsx`,
     `${candidate}.cjs`,
     `${candidate}.mjs`,
     `${candidate}/index.js`,
+    `${candidate}/index.ts`,
   ];
   for (const option of options) {
     if (fs.existsSync(path.join(repo, option))) return option.split(path.sep).join("/");

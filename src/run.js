@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
 
 const BACKEND_ENV = {
@@ -11,14 +12,16 @@ const BACKEND_ENV = {
 export function runSelected(repo, tests) {
   const started = Date.now();
   const failures = [];
-  for (const test of tests) {
-    if (test.suite === "e2e") continue;
+  const ordinary = tests.filter((test) => test.framework !== "playwright");
+  const playwright = tests.filter((test) => test.framework === "playwright");
+  for (const test of ordinary) {
     try {
       runOne(repo, test);
-    } catch (error) {
+    } catch {
       failures.push(test.id);
     }
   }
+  failures.push(...runPlaywright(repo, playwright));
   return {
     status: failures.length ? "failed" : "passed",
     durationMs: Date.now() - started,
@@ -27,23 +30,59 @@ export function runSelected(repo, tests) {
 }
 
 export function runFullMapped(repo, tests) {
-  return runSelected(repo, tests.filter((test) => test.suite !== "e2e"));
+  return runSelected(repo, tests);
 }
 
 function runOne(repo, test) {
   if (test.framework === "vitest") {
-    const relative = path.relative(path.join(repo, "frontend"), path.join(repo, test.id));
+    const cwd = test.id.startsWith("frontend/") ? path.join(repo, "frontend") : repo;
+    const relative = path.relative(cwd, path.join(repo, test.id));
     execFileSync("npx", ["vitest", "run", relative], {
-      cwd: path.join(repo, "frontend"),
+      cwd,
       stdio: "ignore",
     });
     return;
   }
-  const cwd = test.suite === "mcp" ? path.join(repo, "mcp") : path.join(repo, "backend");
+  const cwd = test.suite === "mcp" || test.id.startsWith("mcp/")
+    ? path.join(repo, "mcp")
+    : test.id.startsWith("backend/")
+      ? path.join(repo, "backend")
+      : repo;
   const relative = path.relative(cwd, path.join(repo, test.id));
   execFileSync(process.execPath, ["--test", relative], {
     cwd,
     env: { ...process.env, ...BACKEND_ENV },
     stdio: "ignore",
   });
+}
+
+function runPlaywright(repo, tests) {
+  if (!tests.length) return [];
+  const cwd = fs.existsSync(path.join(repo, "frontend", "playwright.config.js"))
+    ? path.join(repo, "frontend")
+    : repo;
+  const relatives = tests.map((test) => path.relative(cwd, path.join(repo, test.id)));
+  try {
+    execFileSync("npx", ["playwright", "test", ...relatives, "--workers=1", "--reporter=line"], {
+      cwd,
+      env: { ...process.env, ...BACKEND_ENV },
+      stdio: "ignore",
+    });
+    return [];
+  } catch {
+    const failures = [];
+    for (const test of tests) {
+      const relative = path.relative(cwd, path.join(repo, test.id));
+      try {
+        execFileSync("npx", ["playwright", "test", relative, "--workers=1", "--reporter=line"], {
+          cwd,
+          env: { ...process.env, ...BACKEND_ENV },
+          stdio: "ignore",
+        });
+      } catch {
+        failures.push(test.id);
+      }
+    }
+    return failures;
+  }
 }
