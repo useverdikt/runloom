@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      RUNLOOM_SHA: 70a6afcfce4ec77ed11665a578a8fe5a7934bd72
+      RUNLOOM_SHA: b920b93485320c0acf269043b5aac4dc1ab5947d
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
