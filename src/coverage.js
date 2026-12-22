@@ -87,6 +87,9 @@ function collectVitest(repo, test) {
     throw new Error(`Vitest coverage failed: ${failureDetail(error)}`);
   }
   const coveragePath = path.join(reports, "coverage-final.json");
+  if (!fs.existsSync(coveragePath)) {
+    throw new Error("Vitest coverage failed: coverage-final.json was not written.");
+  }
   const payload = JSON.parse(fs.readFileSync(coveragePath, "utf8"));
   const files = {};
   const loaded = [];

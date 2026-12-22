@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { fallbackSelection, scopeBackend, scopePlaywright } from "./backend-scope.js";
+import { coverageIsInsufficient, fallbackSelection, scopeBackend, scopePlaywright, scopeVitest } from "./backend-scope.js";
 import { compareResults } from "./compare.js";
 import { collectCoverage } from "./coverage.js";
 import { dependentsOf, buildDependencyGraph } from "./dependencies.js";
 import { discover } from "./discover.js";
 import { changedFiles, resolveRef } from "./git.js";
-import { backendCiResult, playwrightCiResult, waitForCiRun } from "./github-ci.js";
+import { backendCiResult, playwrightCiResult, vitestCiResult, waitForCiRun } from "./github-ci.js";
 import { renderCiComment, renderReport } from "./report.js";
-import { runBackendSelected, runFullMapped, runPlaywrightSelected, runSelected } from "./run.js";
+import { runBackendSelected, runFullMapped, runPlaywrightSelected, runSelected, runVitestSelected } from "./run.js";
 import { selectTests } from "./select.js";
 
 function arg(name, fallback = null) {
@@ -87,12 +87,20 @@ function select() {
   const suite = selectedSuite();
   const scoped = suite === "playwright"
     ? scopePlaywright({ discovery, coverage, changed })
-    : scopeBackend({ discovery, coverage, changed });
+    : suite === "vitest"
+      ? scopeVitest({ discovery, coverage, changed })
+      : scopeBackend({ discovery, coverage, changed });
   let selection;
   if (!coverage) {
     selection = fallbackSelection(
       scoped.discovery,
       "No coverage map was available for the base revision.",
+      scoped.changed,
+    );
+  } else if (coverageIsInsufficient(scoped.discovery, scoped.coverage)) {
+    selection = fallbackSelection(
+      scoped.discovery,
+      "Coverage was insufficient for the base revision.",
       scoped.changed,
     );
   } else {
@@ -135,7 +143,9 @@ function runSelectedCommand() {
   const suite = report.suite || "backend";
   const result = suite === "playwright"
     ? runPlaywrightSelected(repo, selectedTests)
-    : runBackendSelected(repo, selectedTests);
+    : suite === "vitest"
+      ? runVitestSelected(repo, selectedTests)
+      : runBackendSelected(repo, selectedTests);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, JSON.stringify(result, null, 2));
   console.log(outFile);
@@ -162,7 +172,9 @@ async function compareCi() {
   const fullCi = run
     ? suite === "playwright"
       ? await playwrightCiResult({ owner, repo: repoName, runId: run.id, token })
-      : await backendCiResult({ owner, repo: repoName, runId: run.id, token })
+      : suite === "vitest"
+        ? await vitestCiResult({ owner, repo: repoName, runId: run.id, token })
+        : await backendCiResult({ owner, repo: repoName, runId: run.id, token })
     : { status: "unknown", durationMs: null, failures: [], runId: null, jobs: [] };
   report.selectedRun = selectedRun;
   report.fullCi = fullCi;
@@ -185,8 +197,9 @@ function scopedDiscovery(repo) {
   const suite = arg("--suite", "");
   if (suite === "backend") return scopeBackend({ discovery, coverage: { tests: {} }, changed: [] }).discovery;
   if (suite === "playwright") return scopePlaywright({ discovery, coverage: { tests: {} }, changed: [] }).discovery;
+  if (suite === "vitest") return scopeVitest({ discovery, coverage: { tests: {} }, changed: [] }).discovery;
   if (suite) {
-    console.error("Unsupported --suite. Use backend or playwright.");
+    console.error("Unsupported --suite. Use backend, playwright, or vitest.");
     process.exit(1);
   }
   return discovery;
@@ -194,8 +207,8 @@ function scopedDiscovery(repo) {
 
 function selectedSuite() {
   const suite = arg("--suite", "backend");
-  if (suite !== "backend" && suite !== "playwright") {
-    console.error("Unsupported --suite. Use backend or playwright.");
+  if (suite !== "backend" && suite !== "playwright" && suite !== "vitest") {
+    console.error("Unsupported --suite. Use backend, playwright, or vitest.");
     process.exit(1);
   }
   return suite;

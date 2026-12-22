@@ -6,8 +6,10 @@ These workflows are the Verdikt CI experiment. They are not installed until they
 - `runloom-backend.yml` selects and runs backend tests on a pull request, then compares that run with the matching `ci.yml` run for the same head SHA.
 - `runloom-playwright-coverage.yml` collects a Playwright coverage map on `main`.
 - `runloom-playwright.yml` selects and runs Playwright specs on a pull request, then compares that run with `Frontend (Playwright)` for the same head SHA.
+- `runloom-vitest-coverage.yml` collects a Vitest coverage map on `main`.
+- `runloom-vitest.yml` selects and runs Vitest files on a pull request, then compares that run with `Frontend (Vitest)` for the same head SHA.
 
-The existing `ci.yml` workflow stays unchanged. These checks are not required. The full backend suite and the full Playwright job stay mandatory.
+The existing `ci.yml` workflow stays unchanged. These checks are not required. The full backend suite, the full Vitest job, the full MCP job, and the full Playwright job stay mandatory. MCP coverage and selection are out of scope.
 
 ## Mirror access
 

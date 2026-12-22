@@ -2,7 +2,7 @@
   "name": "runloom",
   "version": "0.1.0",
   "private": true,
-  "description": "CI Intelligence: coverage-backed test selection and selective backend and Playwright execution.",
+  "description": "CI Intelligence: coverage-backed test selection and selective backend, Playwright, and Vitest execution.",
   "type": "module",
   "bin": {
     "runloom": "./src/cli.js"
