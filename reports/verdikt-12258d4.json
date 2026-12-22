@@ -1,0 +1,993 @@
+{
+  "repository": "/tmp/vd-122",
+  "base": "b06b829d96199877ea6cc4db7d0ff5b31e552d40",
+  "head": "12258d427f6d32a63c29f4178b3d3e0cb8eb6b01",
+  "discovery": {
+    "languages": [
+      "JavaScript"
+    ],
+    "frameworks": [
+      "node:test",
+      "vitest",
+      "playwright"
+    ],
+    "tests": [
+      {
+        "id": "backend/test/backend.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/bypassMerge.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/calibrationSuggestions.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/evidenceQuality.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/gateBlockers.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/gateEnforcement.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/githubReleaseClassification.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/integrationPullStatus.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/loopReadiness.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p0Fixes.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p1TransactionFixes.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p3FailureSeams.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p4Consistency.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p5Polish.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p7Backend.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p8AuditCleanup.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p9Backend.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/prodIngestLock.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/recommendationEngine.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseBrief.integration.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseBrief.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseCallback.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseIdentity.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/remediationDebt.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/safeJson.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalIngestIdempotency.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalReliability.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalSourcesPanel.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/thresholdScope.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/trustHardening.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/vcsFindings.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/vcsWriteback.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/app/main/appMainLogic.verdict.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/auth/session.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/components/release/dashboard/releaseDashboardUtils.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/apiBase.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/apiErrorCopy.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/hydrationPool.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/loopReadinessUi.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/projectEnv.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseAlignmentMeta.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseConfidenceMeta.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseDetailRefresh.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseSourceLanes.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseStatus.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/severityThresholds.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/signalProvenance.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/simulatorMandatorySignals.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/simulatorSignalDefinitions.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/thresholdBounds.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/trendChart.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/verdictColors.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/verdiktMcp.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspacePrefs.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspaceResourceCache.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspaceSignalUi.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/intelligence/alignmentTableCopy.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/intelligence/panelLoad.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/onboarding/onboardingUtils.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsSaveTransforms.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsWorkspaceModel.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/queries/invalidateWorkspace.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/queries/workspaceKeys.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "mcp/src/client.test.js",
+        "suite": "mcp",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "mcp/src/gateFormat.test.js",
+        "suite": "mcp",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "mcp/src/session.test.js",
+        "suite": "mcp",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/advanced-coverage.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/app.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/escalations.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/full-coverage.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/regression.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      }
+    ],
+    "suites": {
+      "backend": 32,
+      "frontend": 31,
+      "mcp": 3,
+      "e2e": 5
+    }
+  },
+  "selection": {
+    "mode": "observation",
+    "fallback": true,
+    "docsOnly": false,
+    "selected": [
+      {
+        "id": "backend/test/backend.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/bypassMerge.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/calibrationSuggestions.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/evidenceQuality.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/gateBlockers.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/gateEnforcement.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/githubReleaseClassification.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/integrationPullStatus.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/loopReadiness.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p0Fixes.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p1TransactionFixes.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p3FailureSeams.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p4Consistency.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p5Polish.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p7Backend.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p8AuditCleanup.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/p9Backend.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/prodIngestLock.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/recommendationEngine.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseBrief.integration.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseBrief.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseCallback.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/releaseIdentity.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/remediationDebt.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/safeJson.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/signalIngestIdempotency.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/signalReliability.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/signalSourcesPanel.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/thresholdScope.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/trustHardening.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/vcsFindings.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "backend/test/vcsWriteback.test.js",
+        "suite": "backend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/app/main/appMainLogic.verdict.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/auth/session.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/components/release/dashboard/releaseDashboardUtils.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/apiBase.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/apiErrorCopy.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/hydrationPool.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/loopReadinessUi.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/projectEnv.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseAlignmentMeta.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseConfidenceMeta.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseDetailRefresh.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseSourceLanes.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/releaseStatus.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/severityThresholds.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/signalProvenance.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/simulatorMandatorySignals.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/simulatorSignalDefinitions.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/thresholdBounds.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/trendChart.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/verdictColors.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/verdiktMcp.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/workspacePrefs.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/workspaceResourceCache.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/lib/workspaceSignalUi.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/intelligence/alignmentTableCopy.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/intelligence/panelLoad.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/onboarding/onboardingUtils.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsSaveTransforms.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsWorkspaceModel.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/queries/invalidateWorkspace.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/src/queries/workspaceKeys.test.js",
+        "suite": "frontend",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "mcp/src/client.test.js",
+        "suite": "mcp",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "mcp/src/gateFormat.test.js",
+        "suite": "mcp",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "mcp/src/session.test.js",
+        "suite": "mcp",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/advanced-coverage.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/app.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/escalations.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/full-coverage.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      },
+      {
+        "id": "frontend/e2e/regression.spec.js",
+        "suite": "e2e",
+        "reason": "Included because selection fell back to the full suite."
+      }
+    ],
+    "excluded": [],
+    "unmapped": [
+      "frontend/src/components/app/views/TrendView.jsx"
+    ],
+    "uncertain": [
+      "frontend/src/lib/trendChart.test.js stayed selected because coverage was not collected."
+    ],
+    "fallbackReasons": [
+      "frontend/src/components/app/views/TrendView.jsx has no collected coverage."
+    ],
+    "changed": [
+      "frontend/src/components/app/views/TrendView.jsx",
+      "frontend/src/lib/hydrationPool.js",
+      "frontend/src/lib/releaseDetailRefresh.js",
+      "frontend/src/lib/releaseDetailRefresh.test.js",
+      "frontend/src/lib/trendChart.js",
+      "frontend/src/lib/trendChart.test.js"
+    ],
+    "dependents": [
+      "frontend/src/App.jsx",
+      "frontend/src/AppMain.jsx",
+      "frontend/src/app/main/appMainLogic.js",
+      "frontend/src/app/main/appMainLogic.verdict.test.js",
+      "frontend/src/auth/ProtectedRoute.jsx",
+      "frontend/src/components/app/RecommendationPanel.jsx",
+      "frontend/src/components/app/main/AppMainPanels.jsx",
+      "frontend/src/components/app/modals/CertificationRecordModal.jsx",
+      "frontend/src/components/app/modals/LiveStreamModal.jsx",
+      "frontend/src/components/app/modals/OverrideModal.jsx",
+      "frontend/src/components/app/views/AuditView.jsx",
+      "frontend/src/components/app/views/EscalationsView.jsx",
+      "frontend/src/components/app/views/ReleaseView.jsx",
+      "frontend/src/components/app/views/TrendView.jsx",
+      "frontend/src/components/release/ReleaseDashboardRedesign.jsx",
+      "frontend/src/components/release/dashboard/ReleaseDashboardTable.jsx",
+      "frontend/src/components/release/dashboard/ReleaseDetail.jsx",
+      "frontend/src/components/release/dashboard/ReleaseRow.jsx",
+      "frontend/src/context/WorkspaceProvider.jsx",
+      "frontend/src/hooks/useAppNavigation.js",
+      "frontend/src/hooks/useAppProject.js",
+      "frontend/src/hooks/useLoopReadiness.js",
+      "frontend/src/hooks/useLoopReadinessNudge.js",
+      "frontend/src/hooks/useReleaseActions.js",
+      "frontend/src/hooks/useReleaseDashboardFilters.js",
+      "frontend/src/hooks/useReleaseDashboardSidePanel.js",
+      "frontend/src/hooks/useReleaseSidebar.js",
+      "frontend/src/hooks/useRemediationDebt.js",
+      "frontend/src/hooks/useTrendChartReleases.js",
+      "frontend/src/hooks/useWorkspaceAudit.js",
+      "frontend/src/hooks/useWorkspaceAuth.js",
+      "frontend/src/hooks/useWorkspaceReleases.js",
+      "frontend/src/hooks/useWorkspaceSetupStatus.js",
+      "frontend/src/hooks/useWorkspaceThresholds.js",
+      "frontend/src/lib/apiClient.js",
+      "frontend/src/lib/fetchPublicCert.js",
+      "frontend/src/lib/hydrationPool.js",
+      "frontend/src/lib/hydrationPool.test.js",
+      "frontend/src/lib/releaseDetailApi.js",
+      "frontend/src/lib/releaseDetailRefresh.js",
+      "frontend/src/lib/releaseDetailRefresh.test.js",
+      "frontend/src/lib/trendChart.test.js",
+      "frontend/src/lib/useReleaseStream.js",
+      "frontend/src/main.jsx",
+      "frontend/src/pages/AcceptInvitePage.jsx",
+      "frontend/src/pages/BadgePage.jsx",
+      "frontend/src/pages/IntelligencePage.jsx",
+      "frontend/src/pages/SettingsPage.jsx",
+      "frontend/src/pages/SignalSimulatorPage.jsx",
+      "frontend/src/pages/intelligence/IntelligenceOverview.jsx",
+      "frontend/src/pages/intelligence/hooks/useIntelligencePageData.js",
+      "frontend/src/pages/intelligence/panels/CorrelationPanel.jsx",
+      "frontend/src/pages/intelligence/panels/LoopReadinessPanel.jsx",
+      "frontend/src/pages/intelligence/panels/OverrideAnalyticsPanel.jsx",
+      "frontend/src/pages/intelligence/panels/ProductionHealthPanel.jsx",
+      "frontend/src/pages/intelligence/panels/SignalReliabilityPanel.jsx",
+      "frontend/src/pages/intelligence/panels/ThresholdSimulatorPanel.jsx",
+      "frontend/src/pages/intelligence/panels/TrendsPanel.jsx",
+      "frontend/src/pages/intelligence/panels/VcsMonitorPanel.jsx",
+      "frontend/src/pages/settings/ConnectSignalSourceModal.jsx",
+      "frontend/src/pages/settings/SettingsWorkspace.jsx",
+      "frontend/src/pages/settings/settingsClient.js",
+      "frontend/src/pages/settings/workspace/GovernancePanel.jsx",
+      "frontend/src/pages/settings/workspace/sections/AgentAccessSection.jsx",
+      "frontend/src/pages/settings/workspace/sections/ApiSignalSection.jsx",
+      "frontend/src/queries/useWorkspaceMutations.js",
+      "frontend/src/queries/workspaceFetchers.js"
+    ],
+    "impact": [
+      {
+        "file": "frontend/src/lib/hydrationPool.js",
+        "kind": "executed-lines",
+        "lines": [
+          200,
+          201
+        ],
+        "executed": [
+          "frontend/src/lib/hydrationPool.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ],
+        "loaded": [
+          "frontend/src/lib/hydrationPool.test.js",
+          "frontend/src/lib/releaseDetailRefresh.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "frontend/src/lib/releaseDetailRefresh.js",
+        "kind": "executed-lines",
+        "lines": [
+          8,
+          9,
+          85,
+          86,
+          88
+        ],
+        "executed": [
+          "frontend/src/lib/releaseDetailRefresh.test.js"
+        ],
+        "loaded": [
+          "frontend/src/lib/releaseDetailRefresh.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "frontend/src/lib/releaseDetailRefresh.test.js",
+        "kind": "test",
+        "lines": []
+      },
+      {
+        "file": "frontend/src/lib/trendChart.js",
+        "kind": "executed-lines",
+        "lines": [
+          2,
+          3
+        ],
+        "executed": [
+          "frontend/src/app/main/appMainLogic.verdict.test.js"
+        ],
+        "loaded": [
+          "frontend/src/app/main/appMainLogic.verdict.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "frontend/src/lib/trendChart.test.js",
+        "kind": "test",
+        "lines": []
+      }
+    ]
+  },
+  "comparison": {
+    "full": {
+      "status": "failed",
+      "durationMs": 198513,
+      "failures": [
+        "frontend/src/lib/releaseDetailRefresh.test.js"
+      ]
+    },
+    "selected": {
+      "status": "failed",
+      "durationMs": 198513,
+      "failures": [
+        "frontend/src/lib/releaseDetailRefresh.test.js"
+      ]
+    },
+    "missed": []
+  }
+}

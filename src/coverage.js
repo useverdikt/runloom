@@ -288,13 +288,16 @@ function browserProjectPath(repo, url) {
 }
 
 function failureDetail(error) {
-  const text = String(error.stderr || error.stdout || error.message || error);
+  const text = [error.stderr, error.stdout, error.message]
+    .filter(Boolean)
+    .map((part) => String(part))
+    .join("\n");
   const useful = text
     .split("\n")
     .filter((line) => !/NO_COLOR|FORCE_COLOR|trace-warnings/.test(line))
     .join("\n")
     .trim();
-  return useful.slice(-800);
+  return (useful || text || String(error)).slice(-800);
 }
 
 function appendNodeOption(current, option) {

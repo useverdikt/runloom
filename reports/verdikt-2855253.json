@@ -1,0 +1,1129 @@
+{
+  "repository": "/tmp/vd-285",
+  "base": "078372ccefc1a36b5cbeb27c406876fb8937ef26",
+  "head": "285525327974384517648c1b8b64151dca0b9e2d",
+  "discovery": {
+    "languages": [
+      "JavaScript"
+    ],
+    "frameworks": [
+      "node:test",
+      "vitest",
+      "playwright"
+    ],
+    "tests": [
+      {
+        "id": "backend/test/backend.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/bypassMerge.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/calibrationSuggestions.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/evidenceQuality.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/gateBlockers.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/gateEnforcement.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/githubReleaseClassification.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/integrationPullStatus.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/loopReadiness.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p0Fixes.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p1TransactionFixes.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p3FailureSeams.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p4Consistency.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p5Polish.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/p7Backend.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/prodIngestLock.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/recommendationEngine.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseBrief.integration.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseBrief.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseCallback.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/releaseIdentity.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/remediationDebt.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/safeJson.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalIngestIdempotency.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalReliability.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/signalSourcesPanel.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/thresholdScope.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/trustHardening.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/vcsFindings.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "backend/test/vcsWriteback.test.js",
+        "suite": "backend",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/app/main/appMainLogic.verdict.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/auth/session.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/components/release/dashboard/releaseDashboardUtils.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/apiBase.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/hydrationPool.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/loopReadinessUi.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/projectEnv.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseAlignmentMeta.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseConfidenceMeta.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseDetailRefresh.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseSourceLanes.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/releaseStatus.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/severityThresholds.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/signalProvenance.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/simulatorMandatorySignals.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/simulatorSignalDefinitions.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/thresholdBounds.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/verdiktMcp.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspacePrefs.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspaceResourceCache.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/lib/workspaceSignalUi.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/intelligence/alignmentTableCopy.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/intelligence/panelLoad.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/onboarding/onboardingUtils.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsSaveTransforms.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsWorkspaceModel.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/queries/invalidateWorkspace.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "frontend/src/queries/workspaceKeys.test.js",
+        "suite": "frontend",
+        "framework": "vitest",
+        "mapped": true
+      },
+      {
+        "id": "mcp/src/client.test.js",
+        "suite": "mcp",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "mcp/src/gateFormat.test.js",
+        "suite": "mcp",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "mcp/src/session.test.js",
+        "suite": "mcp",
+        "framework": "node:test",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/advanced-coverage.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/app.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/escalations.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/full-coverage.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      },
+      {
+        "id": "frontend/e2e/regression.spec.js",
+        "suite": "e2e",
+        "framework": "playwright",
+        "mapped": true
+      }
+    ],
+    "suites": {
+      "backend": 30,
+      "frontend": 28,
+      "mcp": 3,
+      "e2e": 5
+    }
+  },
+  "selection": {
+    "mode": "observation",
+    "fallback": false,
+    "docsOnly": false,
+    "selected": [
+      {
+        "id": "backend/test/backend.test.js",
+        "suite": "backend",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; executed changed lines in backend/src/services/domain.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions; executed changed lines in backend/src/services/signalIngestFromSources.js"
+      },
+      {
+        "id": "backend/test/bypassMerge.test.js",
+        "suite": "backend",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; executed changed lines in backend/src/services/domain.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "backend/test/gateEnforcement.test.js",
+        "suite": "backend",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; executed changed lines in backend/src/services/domain.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "backend/test/p0Fixes.test.js",
+        "suite": "backend",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; executed changed lines in backend/src/services/domain.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "backend/test/p1TransactionFixes.test.js",
+        "suite": "backend",
+        "reason": "executed changed lines in backend/src/services/domain.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "backend/test/p7Backend.test.js",
+        "suite": "backend",
+        "reason": "Included because coverage collection failed for this test."
+      },
+      {
+        "id": "backend/test/prodIngestLock.test.js",
+        "suite": "backend",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; executed changed lines in backend/src/services/domain.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "backend/test/releaseBrief.integration.test.js",
+        "suite": "backend",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; executed changed lines in backend/src/services/domain.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "backend/test/releaseBrief.test.js",
+        "suite": "backend",
+        "reason": "loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "backend/test/remediationDebt.test.js",
+        "suite": "backend",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "backend/test/signalSourcesPanel.test.js",
+        "suite": "backend",
+        "reason": "loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "frontend/e2e/advanced-coverage.spec.js",
+        "suite": "e2e",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; executed changed lines in backend/src/services/domain.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "frontend/e2e/app.spec.js",
+        "suite": "e2e",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "frontend/e2e/escalations.spec.js",
+        "suite": "e2e",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "frontend/e2e/full-coverage.spec.js",
+        "suite": "e2e",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      },
+      {
+        "id": "frontend/e2e/regression.spec.js",
+        "suite": "e2e",
+        "reason": "executed changed lines in backend/src/routes/webhooks.js; executed changed lines in backend/src/routes/workspaces/github.js; executed changed lines in backend/src/routes/workspaces/integrations.js; executed changed lines in backend/src/routes/workspaces/policies.js; loaded backend/src/services/postVerdictEffects.js, whose change is outside covered functions"
+      }
+    ],
+    "excluded": [
+      {
+        "id": "backend/test/calibrationSuggestions.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/evidenceQuality.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/gateBlockers.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/githubReleaseClassification.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/integrationPullStatus.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/loopReadiness.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/p3FailureSeams.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/p4Consistency.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/p5Polish.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/recommendationEngine.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/releaseCallback.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/releaseIdentity.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/safeJson.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/signalIngestIdempotency.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/signalReliability.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/thresholdScope.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/trustHardening.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/vcsFindings.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "backend/test/vcsWriteback.test.js",
+        "suite": "backend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/app/main/appMainLogic.verdict.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/auth/session.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/components/release/dashboard/releaseDashboardUtils.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/apiBase.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/hydrationPool.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/loopReadinessUi.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/projectEnv.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/releaseAlignmentMeta.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/releaseConfidenceMeta.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/releaseDetailRefresh.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/releaseSourceLanes.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/releaseStatus.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/severityThresholds.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/signalProvenance.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/simulatorMandatorySignals.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/simulatorSignalDefinitions.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/thresholdBounds.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/verdiktMcp.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/workspacePrefs.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/workspaceResourceCache.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/lib/workspaceSignalUi.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/pages/intelligence/alignmentTableCopy.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/pages/intelligence/panelLoad.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/pages/onboarding/onboardingUtils.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsSaveTransforms.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/pages/settings/workspace/settingsWorkspaceModel.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/queries/invalidateWorkspace.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "frontend/src/queries/workspaceKeys.test.js",
+        "suite": "frontend",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "mcp/src/client.test.js",
+        "suite": "mcp",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "mcp/src/gateFormat.test.js",
+        "suite": "mcp",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      },
+      {
+        "id": "mcp/src/session.test.js",
+        "suite": "mcp",
+        "reason": "Did not execute the changed lines, and the change was not load-time only."
+      }
+    ],
+    "unmapped": [],
+    "uncertain": [
+      "backend/test/p7Backend.test.js stayed selected because coverage was not collected."
+    ],
+    "fallbackReasons": [],
+    "changed": [
+      "backend/src/routes/webhooks.js",
+      "backend/src/routes/workspaces/github.js",
+      "backend/src/routes/workspaces/integrations.js",
+      "backend/src/routes/workspaces/policies.js",
+      "backend/src/services/domain.js",
+      "backend/src/services/postVerdictEffects.js",
+      "backend/src/services/signalIngestFromSources.js",
+      "backend/test/p7Backend.test.js"
+    ],
+    "dependents": [
+      "backend/src/jobs/bootstrap.js",
+      "backend/src/jobs/collectionSweep.js",
+      "backend/src/jobs/escalationSlaSweep.js",
+      "backend/src/routes/auth.js",
+      "backend/src/routes/deps.js",
+      "backend/src/routes/index.js",
+      "backend/src/routes/releases.js",
+      "backend/src/routes/webhooks.js",
+      "backend/src/routes/workspaces/escalations.js",
+      "backend/src/routes/workspaces/gate.js",
+      "backend/src/routes/workspaces/github.js",
+      "backend/src/routes/workspaces/index.js",
+      "backend/src/routes/workspaces/integrations.js",
+      "backend/src/routes/workspaces/intelligence.js",
+      "backend/src/routes/workspaces/policies.js",
+      "backend/src/routes/workspaces/signalDefinitions.js",
+      "backend/src/routes/workspaces/thresholds.js",
+      "backend/src/routes/workspaces/workspaceReleases.js",
+      "backend/src/server.js",
+      "backend/src/services/domain.js",
+      "backend/src/services/escalations.js",
+      "backend/src/services/integrationReadiness.js",
+      "backend/src/services/labelTriggerIntegrationPull.js",
+      "backend/src/services/releaseBrief.js",
+      "backend/src/services/releaseGate.js",
+      "backend/src/services/releaseOverride.js",
+      "backend/src/services/signalIngest.js",
+      "backend/src/services/signalIngestFromSources.js",
+      "backend/src/worker.js"
+    ],
+    "impact": [
+      {
+        "file": "backend/src/routes/webhooks.js",
+        "kind": "executed-lines",
+        "lines": [
+          90
+        ],
+        "executed": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/remediationDebt.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ],
+        "loaded": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/remediationDebt.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/src/routes/workspaces/github.js",
+        "kind": "executed-lines",
+        "lines": [
+          41
+        ],
+        "executed": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/remediationDebt.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ],
+        "loaded": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/remediationDebt.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/src/routes/workspaces/integrations.js",
+        "kind": "executed-lines",
+        "lines": [
+          62,
+          74,
+          78,
+          90,
+          94,
+          107,
+          118,
+          134
+        ],
+        "executed": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/remediationDebt.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ],
+        "loaded": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/remediationDebt.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/src/routes/workspaces/policies.js",
+        "kind": "executed-lines",
+        "lines": [
+          205,
+          244
+        ],
+        "executed": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/remediationDebt.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ],
+        "loaded": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/remediationDebt.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/src/services/domain.js",
+        "kind": "executed-lines",
+        "lines": [
+          57,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          305,
+          306,
+          308,
+          309,
+          310,
+          311,
+          336
+        ],
+        "executed": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/p1TransactionFixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "frontend/e2e/advanced-coverage.spec.js"
+        ],
+        "loaded": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/p1TransactionFixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/releaseBrief.test.js",
+          "backend/test/remediationDebt.test.js",
+          "backend/test/signalSourcesPanel.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/src/services/postVerdictEffects.js",
+        "kind": "load-time",
+        "lines": [
+          150
+        ],
+        "executed": [],
+        "loaded": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/p1TransactionFixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/releaseBrief.test.js",
+          "backend/test/remediationDebt.test.js",
+          "backend/test/signalSourcesPanel.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/src/services/signalIngestFromSources.js",
+        "kind": "executed-lines",
+        "lines": [
+          588,
+          589,
+          615,
+          616,
+          617,
+          618,
+          619,
+          620,
+          621,
+          622,
+          623,
+          624,
+          625,
+          626,
+          627,
+          628,
+          629,
+          630,
+          631,
+          632,
+          633,
+          634,
+          635,
+          636,
+          637,
+          638,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645,
+          646,
+          647,
+          650,
+          651,
+          652,
+          653,
+          654,
+          655,
+          656,
+          657,
+          660,
+          661,
+          662,
+          663,
+          664,
+          665,
+          666,
+          667,
+          668,
+          669,
+          670,
+          688
+        ],
+        "executed": [
+          "backend/test/backend.test.js"
+        ],
+        "loaded": [
+          "backend/test/backend.test.js",
+          "backend/test/bypassMerge.test.js",
+          "backend/test/gateEnforcement.test.js",
+          "backend/test/p0Fixes.test.js",
+          "backend/test/p1TransactionFixes.test.js",
+          "backend/test/prodIngestLock.test.js",
+          "backend/test/releaseBrief.integration.test.js",
+          "backend/test/remediationDebt.test.js",
+          "frontend/e2e/advanced-coverage.spec.js",
+          "frontend/e2e/app.spec.js",
+          "frontend/e2e/escalations.spec.js",
+          "frontend/e2e/full-coverage.spec.js",
+          "frontend/e2e/regression.spec.js"
+        ]
+      },
+      {
+        "file": "backend/test/p7Backend.test.js",
+        "kind": "test",
+        "lines": []
+      }
+    ]
+  },
+  "comparison": {
+    "full": {
+      "status": "failed",
+      "durationMs": 196040,
+      "failures": [
+        "backend/test/backend.test.js"
+      ]
+    },
+    "selected": {
+      "status": "failed",
+      "durationMs": 154359,
+      "failures": [
+        "backend/test/backend.test.js"
+      ]
+    },
+    "missed": []
+  }
+}

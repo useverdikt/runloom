@@ -16,12 +16,12 @@ Fallback: no
 - backend/test/outboundEffectLegacyObservation.test.js: executed changed lines in backend/src/services/outboundEffectShadowWorker.js
 - backend/test/outboundEffectShadowWorker.test.js: executed changed lines in backend/src/services/outboundEffectShadowWorker.js; the test file backend/test/outboundEffectShadowWorker.test.js changed
 - backend/test/worker.test.js: executed changed lines in backend/src/services/outboundEffectShadowWorker.js
-- frontend/e2e/advanced-coverage.spec.js: Included because end-to-end coverage is unavailable.
-- frontend/e2e/app.spec.js: Included because end-to-end coverage is unavailable.
-- frontend/e2e/cert-gate-smoke.spec.js: Included because end-to-end coverage is unavailable.
-- frontend/e2e/escalations.spec.js: Included because end-to-end coverage is unavailable.
-- frontend/e2e/full-coverage.spec.js: Included because end-to-end coverage is unavailable.
-- frontend/e2e/regression.spec.js: Included because end-to-end coverage is unavailable.
+- frontend/e2e/advanced-coverage.spec.js: executed changed lines in backend/src/services/outboundEffectShadowWorker.js
+- frontend/e2e/app.spec.js: executed changed lines in backend/src/services/outboundEffectShadowWorker.js
+- frontend/e2e/cert-gate-smoke.spec.js: executed changed lines in backend/src/services/outboundEffectShadowWorker.js
+- frontend/e2e/escalations.spec.js: executed changed lines in backend/src/services/outboundEffectShadowWorker.js
+- frontend/e2e/full-coverage.spec.js: executed changed lines in backend/src/services/outboundEffectShadowWorker.js
+- frontend/e2e/regression.spec.js: executed changed lines in backend/src/services/outboundEffectShadowWorker.js
 
 ### Excluded tests
 
@@ -161,13 +161,22 @@ Fallback: no
 
 ## Uncertainty
 
-- Playwright tests are not coverage-mapped in milestone one, so none of them are excluded.
+- None recorded.
 
 ## Changed files
 
 - backend/src/services/outboundEffectShadowWorker.js
 - backend/test/outboundEffectShadowWorker.test.js
 - docs/STATE_MACHINES.md
+
+## Full-suite comparison
+
+Full suite: passed in 574884 ms
+Selected suite: passed in 61829 ms
+Missed failures: 0
+
+Comparison covers mapped node:test, Vitest, and Playwright files.
+Time saving is recorded only. It is not a pass or fail on this harness.
 
 ## Suites discovered
 
