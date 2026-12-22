@@ -33,7 +33,7 @@ jobs:
       TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/verdikt_test
       GEMINI_API_KEY: unit-test-stub-gemini-key-not-for-production-use
       GEMINI_LIVE_TEST: "0"
-      RUNLOOM_SHA: 25b18c0d076615bb4e2a9a69fb830353a6c56b9a
+      RUNLOOM_SHA: 1daa553731c87cb85cd13774fada9461b84f1e6e
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
